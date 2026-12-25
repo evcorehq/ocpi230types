@@ -25,6 +25,16 @@
 // method, a String method and a Parse<Type> function, for example [Role],
 // [RoleCPO] and [ParseRole].
 //
+// # Classes
+//
+// Each class of the spec has a struct with its fields, a constructor that
+// checks them, and one accessor for each field, for example [PriceFields],
+// [NewPrice] and [Price.BeforeTaxes]. An optional field is a pointer, and nil
+// leaves it out. A value never changes after its constructor returns.
+//
+// A constructor cannot tell a required field that is missing from one with an
+// empty value. The code that reads the JSON checks that the field is there.
+//
 // # Errors
 //
 // A constructor returns a [*ValidationError] for each rule that the input

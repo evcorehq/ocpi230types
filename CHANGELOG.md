@@ -17,6 +17,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the types `CiString`, `CiString2`, `CiString3`, `CiString4` and
   `CiString5`.
 - Add the types `DateTime`, `Number` and `URL`.
+- Add the classes `DisplayText`, `Price` and `TaxAmount`.
 
 ### Documentation
 

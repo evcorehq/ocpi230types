@@ -13,6 +13,9 @@ import (
 // whether the spec lists a value: IsValid of an enum, IsKnown of an OpenEnum.
 func enumChecks() map[string]func(value string) bool {
 	return map[string]func(value string) bool{
+		"ImageCategory": func(v string) bool {
+			return ocpi230types.ImageCategory(v).IsKnown()
+		},
 		"Role": func(v string) bool { return ocpi230types.Role(v).IsValid() },
 	}
 }

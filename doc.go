@@ -23,7 +23,8 @@
 //
 // Each enum of the spec is a string type with typed constants, an IsValid
 // method, a String method and a Parse<Type> function, for example [Role],
-// [RoleCPO] and [ParseRole].
+// [RoleCPO] and [ParseRole]. An OpenEnum, such as [ImageCategory], also accepts
+// values that the spec does not list, so it has IsKnown in place of IsValid.
 //
 // # Classes
 //

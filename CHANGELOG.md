@@ -8,6 +8,12 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- Add `ValidationError`, `ValidationErrors`, `ErrEmptyValue` and
+  `ErrInvalidValue`.
+- Add the `Role` enum.
+
 ### Documentation
 
 - Add the [plan](docs/plans/types-library.md) of the library.

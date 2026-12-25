@@ -45,12 +45,16 @@ func allConstructors() constructors {
 		ocpi230types.NewString512,
 		ocpi230types.NewTaxAmount,
 		ocpi230types.NewURL,
+		ocpi230types.ParseCapability,
 		ocpi230types.ParseConnectorCapability,
 		ocpi230types.ParseConnectorFormat,
 		ocpi230types.ParseConnectorType,
+		ocpi230types.ParseEVSEPosition,
+		ocpi230types.ParseFacility,
 		ocpi230types.ParseImageCategory,
 		ocpi230types.ParsePowerType,
 		ocpi230types.ParseRole,
+		ocpi230types.ParseStatus,
 	} {
 		value := reflect.ValueOf(constructor)
 		byType[value.Type().Out(resultValue)] = value

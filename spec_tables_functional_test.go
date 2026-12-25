@@ -22,6 +22,12 @@ const (
 	headingText = 1
 )
 
+// The parts of a table.
+const (
+	headerRow = iota
+	firstRow
+)
+
 // The columns of a class table that the tests read. The value of an enum is
 // in the first column too.
 const (
@@ -151,15 +157,13 @@ func (s *specTables) addChapter(text string) {
 
 // addTable adds the table under heading, if it defines a class or an enum.
 func (s *specTables) addTable(heading string, rows [][]string) {
-	words := strings.Fields(heading)
-	name := strings.Trim(words[0], "_")
-	kind := strings.Trim(words[len(words)-1], "_")
+	name, kind, _ := strings.Cut(strings.ReplaceAll(heading, "_", ""), " ")
 
-	switch header := strings.Join(rows[0], " "); {
+	switch header := strings.Join(rows[headerRow], " "); {
 	case strings.HasPrefix(header, "Property Type Card."):
-		s.classes = append(s.classes, newSpecClass(name, rows[1:]))
+		s.classes = append(s.classes, newSpecClass(name, rows[firstRow:]))
 	case kind == "enum", kind == "OpenEnum":
-		s.enums = append(s.enums, newSpecEnum(name, kind, rows[1:]))
+		s.enums = append(s.enums, newSpecEnum(name, kind, rows[firstRow:]))
 	default: // Another table, such as request parameters.
 	}
 }

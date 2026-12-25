@@ -52,6 +52,24 @@ type ValidationError struct {
 	Err error
 }
 
+// refused returns the error for a single value that breaks rule. It wraps
+// [ErrEmptyValue] if value is empty.
+func refused(typeName, value, rule, section string) error {
+	sentinel := ErrInvalidValue
+	if value == "" {
+		sentinel = ErrEmptyValue
+	}
+
+	return &ValidationError{
+		Field:   "",
+		Type:    typeName,
+		Value:   value,
+		Rule:    rule,
+		Section: section,
+		Err:     sentinel,
+	}
+}
+
 // Error returns the error in the form
 // "field: invalid value (N bytes): rule (Type; OCPI 2.3.0, Section)". It
 // leaves out an empty field. It never prints the refused value, only its

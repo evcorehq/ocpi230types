@@ -225,8 +225,8 @@ the same commands. Run `make check` before pushing.
   with the copies of the spec in `testdata/spec`. Every enum is
   checked against its table. The [plan](plans/types-library.md) adds the
   classes.
-- Fuzz targets: `FuzzString2` and `FuzzCiString2`. `DateTime`, `Number` and
-  `URL` owe theirs.
+- Fuzz targets: `FuzzString2`, `FuzzCiString2`, `FuzzNewDateTime` and
+  `FuzzNewURL`. `Number` owes its own.
 - Named hot paths: none. The transport library measures the decoding of an
   object.
 - Database: none, so no `testdb` and no obligations registry.

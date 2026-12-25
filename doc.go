@@ -4,6 +4,12 @@
 // The package is in development. The plan in docs/plans/types-library.md lists
 // the work.
 //
+// # Strings
+//
+// Each length of string is a type, for example [String64] for string(64).
+// [String] has no maximum length. A length is added together with the first
+// class that uses it.
+//
 // # Enums
 //
 // Each enum of the spec is a string type with typed constants, an IsValid

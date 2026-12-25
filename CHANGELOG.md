@@ -13,6 +13,7 @@ with the section names of Conventional Changelog. The project follows
 - Add `ValidationError`, `ValidationErrors`, `ErrEmptyValue` and
   `ErrInvalidValue`.
 - Add the `Role` enum.
+- Add the types `String`, `String2`, `String64`, `String100` and `String512`.
 
 ### Documentation
 

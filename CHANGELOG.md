@@ -16,7 +16,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the types `String`, `String2`, `String64`, `String100` and `String512`.
 - Add the types `CiString`, `CiString2`, `CiString3`, `CiString4` and
   `CiString5`.
-- Add the types `DateTime` and `URL`.
+- Add the types `DateTime`, `Number` and `URL`.
 
 ### Documentation
 

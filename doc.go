@@ -11,7 +11,10 @@
 // follow the same pattern and ignore case: compare two values with Equal. A
 // length is added together with the first class that uses it.
 //
-// # Dates and URLs
+// # Numbers, dates and URLs
+//
+// A [Number] is an exact decimal, not a float64. Create it from the text of the
+// JSON number, and read it with String.
 //
 // A [DateTime] is always in UTC: a text with an offset is refused. A [URL]
 // needs a scheme.

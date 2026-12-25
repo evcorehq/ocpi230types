@@ -106,6 +106,19 @@ func (s *specTables) rows() []string {
 	return rows
 }
 
+// enumValues returns the values of every enum, sorted, each one once.
+func (s *specTables) enumValues() []string {
+	var values []string
+
+	for _, enum := range s.enums {
+		values = append(values, enum.values...)
+	}
+
+	slices.Sort(values)
+
+	return slices.Compact(values)
+}
+
 // readSpecTables parses every chapter in specFolder.
 func readSpecTables(t *testing.T) specTables {
 	t.Helper()

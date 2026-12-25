@@ -222,9 +222,9 @@ the same commands. Run `make check` before pushing.
 
 - Category: shared platform code. Coverage floor: 90%.
 - Levels: unit and functional tests. The functional tests compare the Go types
-  with the copies of the spec in `testdata/spec`. There is no type yet, so they
-  only check that every table can be read. The
-  [plan](plans/types-library.md) adds the rest.
+  with the copies of the spec in `testdata/spec`. Every enum is
+  checked against its table. The [plan](plans/types-library.md) adds the
+  classes.
 - Fuzz targets: none yet. Owed by the constructors that read text: strings,
   `DateTime`, `Number` and `URL`.
 - Named hot paths: none. The transport library measures the decoding of an

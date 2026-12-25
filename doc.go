@@ -1,6 +1,19 @@
 // Package ocpi230types implements the classes, the enums and the base types
 // that the modules of OCPI 2.3.0 Edition 2 define.
 //
-// The package is empty. The plan in docs/plans/types-library.md lists the
-// work.
+// The package is in development. The plan in docs/plans/types-library.md lists
+// the work.
+//
+// # Enums
+//
+// Each enum of the spec is a string type with typed constants, an IsValid
+// method, a String method and a Parse<Type> function, for example [Role],
+// [RoleCPO] and [ParseRole].
+//
+// # Errors
+//
+// A constructor returns a [*ValidationError] for each rule that the input
+// breaks. It wraps [ErrEmptyValue] or [ErrInvalidValue], and names the field,
+// the rule and the section of the spec. [ValidationErrors] returns all of them.
+// The error text gives the length of the refused value, never the value.
 package ocpi230types

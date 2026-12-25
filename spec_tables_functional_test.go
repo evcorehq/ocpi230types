@@ -18,6 +18,8 @@ const (
 	tableMark = "|==="
 	// cellMark starts each cell of a table.
 	cellMark = "|"
+	// space separates the words of a heading and of a printed row.
+	space = " "
 	// headingText is the group of specHeading that holds the text.
 	headingText = 1
 )
@@ -91,13 +93,13 @@ func (s *specTables) rows() []string {
 		for _, field := range class.fields {
 			rows = append(rows, strings.Join([]string{
 				class.name, field.name, field.typ, field.cardinality,
-			}, " "))
+			}, space))
 		}
 	}
 
 	for _, enum := range s.enums {
 		for _, value := range enum.values {
-			rows = append(rows, enum.name+" "+value)
+			rows = append(rows, enum.name+space+value)
 		}
 	}
 
@@ -157,9 +159,9 @@ func (s *specTables) addChapter(text string) {
 
 // addTable adds the table under heading, if it defines a class or an enum.
 func (s *specTables) addTable(heading string, rows [][]string) {
-	name, kind, _ := strings.Cut(strings.ReplaceAll(heading, "_", ""), " ")
+	name, kind, _ := strings.Cut(strings.ReplaceAll(heading, "_", ""), space)
 
-	switch header := strings.Join(rows[headerRow], " "); {
+	switch header := strings.Join(rows[headerRow], space); {
 	case strings.HasPrefix(header, "Property Type Card."):
 		s.classes = append(s.classes, newSpecClass(name, rows[firstRow:]))
 	case kind == "enum", kind == "OpenEnum":

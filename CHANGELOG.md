@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- Add the enums `ConnectorCapability`, `ConnectorFormat`, `ConnectorType` and
+  `PowerType`.
+
 ## [v0.1.0] - 2026-12-26
 
 The first release: the Types chapter, and the classes that the Credentials

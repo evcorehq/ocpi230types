@@ -228,7 +228,7 @@ the same commands. Run `make check` before pushing.
 - Conformance: `TestClasses_MatchTheSpec` and `TestEnums_MatchTheSpec` compare
   the types with the tables in `testdata/spec`. `TestExamples_AreAccepted` runs
   the examples of the spec through the constructors. Add each new constructor
-  to `allConstructors` and each new enum to `enumChecks`.
+  to `allConstructors`.
 - Fuzz targets: `FuzzString2`, `FuzzCiString2`, `FuzzNewDateTime`,
   `FuzzNewNumber` and `FuzzNewURL`.
 - Named hot paths: none. The transport library measures the decoding of an

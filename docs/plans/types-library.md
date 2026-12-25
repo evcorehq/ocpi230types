@@ -21,11 +21,12 @@ JSON, except the ones that break the spec's own tables (see
 
 ## Decisions to confirm
 
-Each one is a proposal until the maintainer accepts this plan.
+The maintainer confirmed P1 on 2026-12-25. The others are proposals until the
+maintainer accepts this plan.
 
-| # | Question | Proposal | Reason |
+| # | Question | Decision or proposal | Reason |
 | --- | --- | --- | --- |
-| P1 | Where the JSON encoding lives | In this library: each type has `MarshalJSON` and `UnmarshalJSON` | See [Approaches](#approaches) |
+| P1 | Where the JSON encoding lives | Confirmed. In this library: each type has `MarshalJSON` and `UnmarshalJSON` | See [Approaches](#approaches) |
 | P2 | What happens to received data that breaks the spec | Decoding fails and reports every broken rule with its path, such as `evses[0].connectors[1].max_voltage` | Same rule as the OCPP libraries. The caller decides what to answer |
 | P3 | JSON fields that the spec does not name | Accepted, then dropped | The spec forbids refusing them. It does not ask to keep them. A later version can add them without breaking the API |
 | P4 | PATCH requests | No partial types here. The messages library merges the received fields into the JSON of the stored object, then decodes the result with this library | One set of rules checks the final object. No second type for each class |
@@ -66,7 +67,7 @@ Not in this library:
 | B | The split of OCPP: classes here, generated JSON code in the transport library | Same shape as `ocpp21types` and `ocpp21j` | All 323 fields exist twice. The first library cannot run the official examples. Every user of the types needs the transport library |
 | C | Plain structs with JSON tags and a `Validate` method | About half the code | A caller can forget `Validate`, so an invalid object can reach the engine. Differs from every OCPP library |
 
-**Proposal: A.** OCPP keeps JSON apart because its spec does: Part 2 defines
+**Decision: A.** OCPP keeps JSON apart because its spec does: Part 2 defines
 the types and Part 4 defines JSON. OCPI has no such split. Its Types chapter
 states the JSON form of a class, an enum and a number.
 

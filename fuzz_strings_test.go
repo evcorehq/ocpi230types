@@ -36,3 +36,5 @@ func fuzzText[T text](f *testing.F, create func(string) (T, error)) {
 }
 
 func FuzzString2(f *testing.F) { fuzzText(f, ocpi230types.NewString2) }
+
+func FuzzCiString2(f *testing.F) { fuzzText(f, ocpi230types.NewCiString2) }

@@ -7,8 +7,9 @@
 // # Strings
 //
 // Each length of string is a type, for example [String64] for string(64).
-// [String] has no maximum length. A length is added together with the first
-// class that uses it.
+// [String] has no maximum length. The CiString types, for example [CiString3],
+// follow the same pattern and ignore case: compare two values with Equal. A
+// length is added together with the first class that uses it.
 //
 // # Enums
 //

@@ -20,6 +20,8 @@ const (
 	cellMark = "|"
 	// space separates the words of a heading and of a printed row.
 	space = " "
+	// noLength is the length of an empty list.
+	noLength = 0
 	// headingText is the group of specHeading that holds the text.
 	headingText = 1
 )
@@ -104,6 +106,23 @@ func (s *specTables) rows() []string {
 	}
 
 	return rows
+}
+
+// names returns the name of every class and enum, sorted.
+func (s *specTables) names() []string {
+	names := make([]string, noLength, len(s.classes)+len(s.enums))
+
+	for _, class := range s.classes {
+		names = append(names, class.name)
+	}
+
+	for _, enum := range s.enums {
+		names = append(names, enum.name)
+	}
+
+	slices.Sort(names)
+
+	return names
 }
 
 // enumValues returns the values of every enum, sorted, each one once.

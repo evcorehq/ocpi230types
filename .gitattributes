@@ -26,3 +26,7 @@ AGENTS.md                 export-ignore
 CLAUDE.md                 export-ignore
 Makefile                  export-ignore
 golangci.yml              export-ignore
+
+# Unchanged copies of the OCPI spec: never normalize their bytes.
+testdata/spec/**          -text linguist-documentation
+testdata/spec/SOURCE.md   text eol=lf

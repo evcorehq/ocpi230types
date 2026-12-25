@@ -17,7 +17,7 @@ modules of OCPI 2.3.0 Edition 2 define. A constructor checks the rules that the
 spec states and returns an error for each one that a value breaks.
 
 The package is empty. The [plan](docs/plans/types-library.md) lists the work.
-Today the repository holds only its tooling.
+Today the repository holds its tooling and the test that reads the spec.
 
 | It does | It never does, and where that lives |
 | --- | --- |
@@ -54,3 +54,7 @@ the [Contributor License Agreement](CLA.md).
 ## License
 
 [MIT](LICENSE), copyright Alexis Sánchez.
+
+The files in `testdata/spec` are unchanged copies of the OCPI specification,
+copyright EVRoaming Foundation, under
+[their own license](testdata/spec/SOURCE.md).

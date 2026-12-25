@@ -18,17 +18,7 @@ func parseEnum[T closedEnum](input, typeName, section string) (T, error) {
 		return value, nil
 	}
 
-	sentinel := ErrInvalidValue
-	if input == "" {
-		sentinel = ErrEmptyValue
-	}
-
-	return "", &ValidationError{
-		Field:   "",
-		Type:    typeName,
-		Value:   input,
-		Rule:    "the value must be one that the enum lists",
-		Section: section,
-		Err:     sentinel,
-	}
+	return "", refused(
+		typeName, input, "the value must be one that the enum lists", section,
+	)
 }

@@ -11,6 +11,11 @@
 // follow the same pattern and ignore case: compare two values with Equal. A
 // length is added together with the first class that uses it.
 //
+// # Dates and URLs
+//
+// A [DateTime] is always in UTC: a text with an offset is refused. A [URL]
+// needs a scheme.
+//
 // # Enums
 //
 // Each enum of the spec is a string type with typed constants, an IsValid

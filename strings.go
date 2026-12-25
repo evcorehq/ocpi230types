@@ -99,14 +99,7 @@ func (t textType) invalid(value, rule string) error {
 		specType += "(" + strconv.Itoa(t.limit) + ")"
 	}
 
-	return &ValidationError{
-		Field:   "",
-		Type:    specType,
-		Value:   value,
-		Rule:    rule,
-		Section: "Types, " + t.name,
-		Err:     ErrInvalidValue,
-	}
+	return refused(specType, value, rule, "Types, "+t.name)
 }
 
 // String is the OCPI 2.3.0 type string: case-sensitive text, for a field whose

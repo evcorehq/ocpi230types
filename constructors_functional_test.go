@@ -50,11 +50,18 @@ func allConstructors() constructors {
 		ocpi230types.ParseConnectorFormat,
 		ocpi230types.ParseConnectorType,
 		ocpi230types.ParseEVSEPosition,
+		ocpi230types.ParseEnergySourceCategory,
+		ocpi230types.ParseEnvironmentalImpactCategory,
 		ocpi230types.ParseFacility,
 		ocpi230types.ParseImageCategory,
+		ocpi230types.ParseParkingDirection,
+		ocpi230types.ParseParkingRestriction,
+		ocpi230types.ParseParkingType,
 		ocpi230types.ParsePowerType,
 		ocpi230types.ParseRole,
 		ocpi230types.ParseStatus,
+		ocpi230types.ParseTokenType,
+		ocpi230types.ParseVehicleType,
 	} {
 		value := reflect.ValueOf(constructor)
 		byType[value.Type().Out(resultValue)] = value

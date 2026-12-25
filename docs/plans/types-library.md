@@ -1,6 +1,6 @@
 # Plan: the OCPI 2.3.0 types library
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-25
 
 **Goal:** one Go type for each object, class and enum that the modules of
@@ -18,14 +18,13 @@ that break the spec's own tables (see [Known gaps](#known-gaps)).
 **Source:** [ocpi/ocpi](https://github.com/ocpi/ocpi/tree/v2.3.0-ed2), tag
 `v2.3.0-ed2`, commit `32a74ae`.
 
-## Decisions to confirm
+## Decisions
 
-The maintainer confirmed P1 on 2026-12-25. The others are proposals until the
-maintainer accepts this plan.
+The maintainer confirmed these on 2026-12-25.
 
-| # | Question | Decision or proposal | Reason |
+| # | Question | Decision | Reason |
 | --- | --- | --- | --- |
-| P1 | Where the JSON encoding lives | Confirmed. In the transport library. This library has no JSON code | See [Approaches](#approaches) |
+| P1 | Where the JSON encoding lives | In the transport library. This library has no JSON code | See [Approaches](#approaches) |
 | P2 | What happens to values that break the spec | The constructor refuses them and reports every broken rule. No option turns a rule off | Same rule as the OCPP libraries. The caller decides what to answer |
 | P3 | JSON fields that the spec does not name | Not a question for this library: the plan of the transport library decides | Follows from P1. The spec forbids refusing them |
 | P4 | PATCH requests | No partial types here. The code that receives a PATCH applies it to the stored object, then builds the result with the constructors of this library | One set of rules checks the final object. No second type for each class |

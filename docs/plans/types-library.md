@@ -12,9 +12,8 @@ those types, so M2 does not wait for the rest.
 
 **Exit gate:** a test reads the tables of the spec and finds every field and
 every enum value in the Go code, with the same type, length and cardinality.
-Every official example of these types decodes and encodes back to the same
-JSON, except the ones that break the spec's own tables (see
-[Known gaps](#known-gaps)).
+The constructors accept every official example of these types, except the ones
+that break the spec's own tables (see [Known gaps](#known-gaps)).
 
 **Source:** [ocpi/ocpi](https://github.com/ocpi/ocpi/tree/v2.3.0-ed2), tag
 `v2.3.0-ed2`, commit `32a74ae`.
@@ -26,10 +25,10 @@ maintainer accepts this plan.
 
 | # | Question | Decision or proposal | Reason |
 | --- | --- | --- | --- |
-| P1 | Where the JSON encoding lives | Confirmed. In this library: each type has `MarshalJSON` and `UnmarshalJSON` | See [Approaches](#approaches) |
-| P2 | What happens to received data that breaks the spec | Decoding fails and reports every broken rule with its path, such as `evses[0].connectors[1].max_voltage` | Same rule as the OCPP libraries. The caller decides what to answer |
-| P3 | JSON fields that the spec does not name | Accepted, then dropped | The spec forbids refusing them. It does not ask to keep them. A later version can add them without breaking the API |
-| P4 | PATCH requests | No partial types here. The messages library merges the received fields into the JSON of the stored object, then decodes the result with this library | One set of rules checks the final object. No second type for each class |
+| P1 | Where the JSON encoding lives | Confirmed. In the transport library. This library has no JSON code | See [Approaches](#approaches) |
+| P2 | What happens to values that break the spec | The constructor refuses them and reports every broken rule. No option turns a rule off | Same rule as the OCPP libraries. The caller decides what to answer |
+| P3 | JSON fields that the spec does not name | Not a question for this library: the plan of the transport library decides | Follows from P1. The spec forbids refusing them |
+| P4 | PATCH requests | No partial types here. The code that receives a PATCH applies it to the stored object, then builds the result with the constructors of this library | One set of rules checks the final object. No second type for each class |
 | P5 | Credentials, Versions and the response format | They go in the transport library: `Credentials`, `CredentialsRole`, `Version`, `Endpoint`, `InterfaceRole`, `ModuleID`, `VersionNumber` and the response envelope | The spec plan gives those chapters to the transport library |
 | P6 | Order of the work | The types that M2 needs, then Locations for M4, then the rest | Each release unblocks one milestone |
 | P7 | How the tests know the spec | Unchanged copies of the spec chapters and examples, in `testdata/spec`, with their copyright notice | The licence, CC BY-ND 4.0, allows unchanged copies |
@@ -53,8 +52,8 @@ maintainer accepts this plan.
 Not in this library:
 
 - request parameters, URLs and PATCH: `ocpi230messages`;
-- headers, pagination, status codes, Versions and Credentials: the transport
-  library;
+- JSON encoding, headers, pagination, status codes, Versions and Credentials:
+  the transport library;
 - cost calculation from a Tariff, and any rule that needs two objects from
   different requests: the engine modules;
 - the optional modules Payments and Bookings.
@@ -63,16 +62,12 @@ Not in this library:
 
 | | Approach | For | Against |
 | --- | --- | --- | --- |
-| A | Checked, immutable classes that also read and write JSON | The property names of the spec are the JSON names, so each name exists once. The official examples test this library directly. The transport library, the messages library and the engine share one encoding | Differs from OCPP, where the transport library holds the JSON code |
-| B | The split of OCPP: classes here, generated JSON code in the transport library | Same shape as `ocpp21types` and `ocpp21j` | All 323 fields exist twice. The first library cannot run the official examples. Every user of the types needs the transport library |
-| C | Plain structs with JSON tags and a `Validate` method | About half the code | A caller can forget `Validate`, so an invalid object can reach the engine. Differs from every OCPP library |
+| A | Checked, immutable classes that also read and write JSON | Each property name exists once. One library is enough to read an object | Differs from OCPP, where the transport library holds the JSON code |
+| B | The split of OCPP: classes here, JSON code in the transport library | Same shape as `ocpp21types` and `ocpp21j`. This library stays free of any encoding | All 323 fields exist in both libraries. Every user that reads JSON needs the transport library |
+| C | Plain structs with JSON tags and a `Validate` method | Roughly half the code | A caller can forget `Validate`, so an invalid object can reach the engine. Differs from every OCPP library |
 
-**Decision: A.** OCPP keeps JSON apart because its spec does: Part 2 defines
-the types and Part 4 defines JSON. OCPI has no such split. Its Types chapter
-states the JSON form of a class, an enum and a number.
-
-A trial of the decoder confirmed three points: nested errors carry their
-full path, all errors come back together, and an unknown field is ignored.
+**Decision: B.** The transport library can generate its JSON code from the
+types, as `ocpp21j` does, so nobody writes the 323 fields twice by hand.
 
 ## Design
 
@@ -83,32 +78,29 @@ read the same.
 
 ```go
 type EnergyContractFields struct {
-    SupplierName String64  `json:"supplier_name"`
-    ContractId   *String64 `json:"contract_id,omitempty"`
+    SupplierName String64  // supplier_name, string(64), 1
+    ContractId   *String64 // contract_id, string(64), ?
 }
 
-type EnergyContract struct{ fields EnergyContractFields }
+type EnergyContract struct { /* unexported fields */ }
 
 func NewEnergyContract(fields EnergyContractFields) (EnergyContract, error)
 
 func (e EnergyContract) SupplierName() String64
 func (e EnergyContract) ContractId() *String64
 func (e EnergyContract) String() string
-func (e EnergyContract) MarshalJSON() ([]byte, error)
-func (e *EnergyContract) UnmarshalJSON(data []byte) error
 ```
 
 - The spec's cardinality sets the Go type: `1` is a value, `?` is a pointer,
   `*` and `+` are slices. An empty `+` list is refused.
-- The JSON tag is the only place that names a property. A tag without
-  `omitempty` marks a required field.
+- The Go name of a field is its spec name in camel case: `supplier_name` is
+  `SupplierName`. The conformance test and the JSON code of the transport
+  library both rely on it.
 - An accessor returns a copy, so nothing changes a value after its
   constructor.
-- `UnmarshalJSON` reads the fields, then calls the constructor. There is one
-  set of rules for both ways in.
-- `null` in an optional field means absent. In a required field it is refused.
-- One unexported helper decodes every class. It matches property names
-  exactly; `encoding/json` alone ignores case.
+- A constructor cannot tell an empty string or `false` from a field that was
+  missing in the JSON. The transport library checks that required fields are
+  present.
 
 ### Base types
 
@@ -117,7 +109,7 @@ func (e *EnergyContract) UnmarshalJSON(data []byte) error
 | `string(n)` | `String2` to `String5000`, 16 lengths, and `String` | Printable UTF-8, at most n characters |
 | `CiString(n)` | `CiString2` to `CiString255`, 10 lengths, and `CiString` | Printable ASCII, at most n characters. `Equal` ignores case |
 | `DateTime` | `DateTime` | Only the forms that the spec lists: UTC, with or without `Z`, at most 25 characters. `+00:00` is refused. Written with `Z` |
-| `number` | `Number` | An exact decimal, never a `float64`, because it holds money and energy |
+| `number` | `Number` | An exact decimal, never a `float64`, because it holds money and energy. Built from the text of a JSON number |
 | `URL` | `URL` | At most 255 characters, with a scheme |
 | `int`, `boolean` | `int`, `bool` | |
 
@@ -156,7 +148,7 @@ The constructor of each class checks these. The spec states every one.
 ### Errors
 
 A constructor returns a `*ValidationError` for each broken rule, joined. It
-names the path of the field, the rule in the words of the spec and the
+names the field, the rule in the words of the spec and the
 section. It wraps `ErrEmptyValue` or `ErrInvalidValue`. The text gives the
 length of a refused value, never the value: a Token `uid` identifies a driver.
 
@@ -167,7 +159,7 @@ and records the gap in the godoc.
 
 | Gap | What the library does |
 | --- | --- |
-| `cdr_example.json` has a Tariff without the required `tax_included` | Refuses it. A test records it as a known bad example |
+| `cdr_example.json` has a Tariff without the required `tax_included` | A test records it as a known bad example |
 | `location_put_example_add_evse.json` has a Connector without four required fields, and a number in `physical_reference` | The same |
 | `tariff_put_example.json` has no `last_updated` | The same |
 | `InvoiceReconciliationRecord.cdrs` holds CDR ids of 36 characters, but a credit CDR id has up to 39 | Follows the table: 36 |
@@ -206,10 +198,10 @@ split by class.
   `testdata/spec`, with the tag, the commit and the copyright notice. Add a
   functional test that parses the tables and finds 55 classes, 323 fields, 36
   enums and 242 values.
-- [ ] **3. Errors, enums and the decoder.** `ValidationError`, the two
-  sentinel errors, `Parse` for enums, and the decode helper.
-  Tests: path of a nested error, all errors reported, `null`, wrong case of a
-  name, an unknown field, a value that is not an object. Fuzz the decoder.
+- [ ] **3. Errors and enums.** `ValidationError`, the two sentinel errors and the
+  helper that parses an enum.
+  Tests: `errors.Is` and `errors.As`; every broken rule is reported; the text
+  never holds the refused value.
 - [ ] **4. Strings.** The `String` and `CiString` types.
   Tests: the limit counts characters, not bytes; control characters;
   non-ASCII in a `CiString`; `Equal`; `#NA` in a `CiString2`. Fuzz both.
@@ -220,9 +212,11 @@ split by class.
 - [ ] **6. Types chapter.** `DisplayText`, `Price`, `TaxAmount`, `Role`.
 - [ ] **7. Business details.** `BusinessDetails`, `Image`, `ImageCategory`,
   which the Credentials object needs.
-- [ ] **8. Conformance test.** Compare the tables of task 2 with the Go types,
-  through the JSON tags. It lists the classes still missing; the list only
-  gets shorter, and task 18 removes it.
+- [ ] **8. Conformance test.** Compare the tables of task 2 with the fields of
+  the Go types. Read the examples with a reader that exists only in the tests,
+  which reports a missing required field, and pass them to the constructors.
+  The test lists the classes still missing; the list only gets shorter, and
+  task 18 removes it.
 
 ### Release v0.2.0: Locations, for M4
 
@@ -230,8 +224,7 @@ split by class.
 - [ ] **10. Small classes:** positions, hours, energy mix, status schedule,
   `EVSEParking` and `PublishTokenType`.
 - [ ] **11. `Connector`, `EVSE`, `Parking` and `Location`.** Run every Location
-  example. Benchmark the decoding of one Location: it is the largest object
-  that parties sync.
+  example.
 
 ### Release v0.3.0: the other modules
 
@@ -239,11 +232,12 @@ split by class.
 - [ ] **13. Tariffs.** Run all the Tariff examples.
 - [ ] **14. Sessions**, with the classes it shares with CDRs: `CdrToken`,
   `ChargingPeriod`, `CdrDimension` and `AuthMethod`.
-- [ ] **15. CDRs.** Benchmark the decoding of one CDR.
+- [ ] **15. CDRs.** Run the CDR example.
 - [ ] **16. Commands.**
 - [ ] **17. Charging Profiles, Hub Client Info and Invoice Reconciliation.**
 - [ ] **18. Exit gate.** Remove the list of missing classes from the
-  conformance test. Every example round-trips, apart from the known bad ones.
+  conformance test. The constructors accept every example, apart from the
+  known bad ones.
 
 v1.0.0 follows when M4 has used the library with real Locations. The
 maintainer signs each release tag.
@@ -253,4 +247,4 @@ maintainer signs each release tag.
 | What | Who |
 | --- | --- |
 | A repository for the 2.3.0 transport library. The spec plan names it `ocpi230http` | The maintainer creates it |
-| The plan of that library. It can start when v0.1.0 is out | Next plan |
+| The plan of that library, with the JSON code of these types, unknown fields and the benchmarks of decoding. The code can start when v0.1.0 is out | Next plan |

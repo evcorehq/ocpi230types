@@ -17,7 +17,7 @@ const (
 	noData   = "#NA"
 )
 
-// text is the method set that the string types share.
+// text is the method set that the string and CiString types share.
 type text interface {
 	comparable
 	Value() string

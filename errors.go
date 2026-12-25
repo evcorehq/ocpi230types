@@ -70,6 +70,22 @@ func refused(typeName, value, rule, section string) error {
 	}
 }
 
+// inField returns err with the path field in front of the path of each
+// [*ValidationError], or nil if err is nil. It copies the errors, so err does
+// not change.
+func inField(field string, err error) error {
+	found := ValidationErrors(err)
+	errs := make([]error, len(found))
+
+	for i, inner := range found {
+		moved := *inner
+		moved.Field = strings.TrimSuffix(field+"."+inner.Field, ".")
+		errs[i] = &moved
+	}
+
+	return errors.Join(errs...)
+}
+
 // Error returns the error in the form
 // "field: invalid value (N bytes): rule (Type; OCPI 2.3.0, Section)". It
 // leaves out an empty field. It never prints the refused value, only its

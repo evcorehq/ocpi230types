@@ -22,3 +22,17 @@ func parseEnum[T closedEnum](input, typeName, section string) (T, error) {
 		typeName, input, "the value must be one that the enum lists", section,
 	)
 }
+
+// parseOpenEnum converts input to the OpenEnum T. The spec leaves "room for
+// implementers to use other values", so the rules are those of a string.
+//
+//nolint:ireturn // T is a concrete enum type, not an interface.
+func parseOpenEnum[T ~string](input, typeName, section string) (T, error) {
+	if !isPrintableUTF8(input) {
+		return "", refused(
+			typeName, input, "only printable UTF-8 is allowed", section,
+		)
+	}
+
+	return T(input), nil
+}

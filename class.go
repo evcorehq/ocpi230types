@@ -62,6 +62,13 @@ func (c *classText) addList(field string, length int) {
 	}
 }
 
+// addOptionalInt writes a number field if value is not nil.
+func (c *classText) addOptionalInt(field string, value *int) {
+	if value != nil {
+		c.addText(field, strconv.Itoa(*value))
+	}
+}
+
 // addText writes a field with the text of its value.
 func (c *classText) addText(field, value string) {
 	c.text.WriteString(c.separator + field + ": " + value)

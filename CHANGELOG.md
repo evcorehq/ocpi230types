@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.1.0] - 2026-12-25
+
+The first release: the Types chapter, and the classes that the Credentials
+object needs.
+
 ### Features
 
 - Add `ValidationError`, `ValidationErrors`, `ErrEmptyValue` and
@@ -33,3 +38,6 @@ with the section names of Conventional Changelog. The project follows
   package. CI checks both.
 - Add unchanged copies of the spec chapters and examples in `testdata/spec`,
   and a test that reads every class and enum from them.
+
+[Unreleased]: https://github.com/evcorehq/ocpi230types/compare/v0.1.0...HEAD
+[v0.1.0]: https://github.com/evcorehq/ocpi230types/releases/tag/v0.1.0

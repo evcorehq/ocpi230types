@@ -225,6 +225,10 @@ the same commands. Run `make check` before pushing.
   with the copies of the spec in `testdata/spec`. Every enum is
   checked against its table. The [plan](plans/types-library.md) adds the
   classes.
+- Conformance: `TestClasses_MatchTheSpec` and `TestEnums_MatchTheSpec` compare
+  the types with the tables in `testdata/spec`. `TestExamples_AreAccepted` runs
+  the examples of the spec through the constructors. Add each new constructor
+  to `allConstructors` and each new enum to `enumChecks`.
 - Fuzz targets: `FuzzString2`, `FuzzCiString2`, `FuzzNewDateTime`,
   `FuzzNewNumber` and `FuzzNewURL`.
 - Named hot paths: none. The transport library measures the decoding of an

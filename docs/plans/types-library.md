@@ -189,29 +189,29 @@ split by class.
 
 ### Release v0.1.0: what M2 needs
 
-- [ ] **1. Tooling.** Copy the shared files of the engine repositories:
+- [x] **1. Tooling.** Copy the shared files of the engine repositories:
   Makefile, CI, lint, release scripts and policies. Write the README and
   AGENTS.md for this library.
   Check: `make check` passes on an empty package.
-- [ ] **2. Spec copies.** Add the chapters and the 61 examples to
+- [x] **2. Spec copies.** Add the chapters and the 61 examples to
   `testdata/spec`, with the tag, the commit and the copyright notice. Add a
   functional test that parses the tables and finds 55 classes, 323 fields, 36
   enums and 242 values.
-- [ ] **3. Errors and enums.** `ValidationError`, the two sentinel errors and the
+- [x] **3. Errors and enums.** `ValidationError`, the two sentinel errors and the
   helper that parses an enum.
   Tests: `errors.Is` and `errors.As`; every broken rule is reported; the text
   never holds the refused value.
-- [ ] **4. Strings.** The `String` and `CiString` types.
+- [x] **4. Strings.** The `String` and `CiString` types.
   Tests: the limit counts characters, not bytes; control characters;
   non-ASCII in a `CiString`; `Equal`; `#NA` in a `CiString2`. Fuzz both.
-- [ ] **5. DateTime, Number and URL.**
+- [x] **5. DateTime, Number and URL.**
   Tests: the six forms of the spec; `+00:00` refused; `0.1` stays `0.1`;
   `1e3` is 1000; an exponent such as `1e999999999` is refused before it uses
   memory. Fuzz all three.
-- [ ] **6. Types chapter.** `DisplayText`, `Price`, `TaxAmount`, `Role`.
-- [ ] **7. Business details.** `BusinessDetails`, `Image`, `ImageCategory`,
+- [x] **6. Types chapter.** `DisplayText`, `Price`, `TaxAmount`, `Role`.
+- [x] **7. Business details.** `BusinessDetails`, `Image`, `ImageCategory`,
   which the Credentials object needs.
-- [ ] **8. Conformance test.** Compare the tables of task 2 with the fields of
+- [x] **8. Conformance test.** Compare the tables of task 2 with the fields of
   the Go types. Read the examples with a reader that exists only in the tests,
   which reports a missing required field, and pass them to the constructors.
   The test lists the classes still missing; the list only gets shorter, and

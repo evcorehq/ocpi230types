@@ -1,0 +1,126 @@
+{
+  "country_code": "BE",
+  "party_id": "BEC",
+  "id": "12345-C",
+  "start_date_time": "2024-12-05T17:39:09Z",
+  "end_date_time": "2024-12-05T19:37:32Z",
+  "cdr_token": {
+    "country_code": "DE",
+    "party_id": "TNM",
+    "uid": "012345678",
+    "type": "RFID",
+    "contract_id": "DE8ACC12E46L89"
+  },
+  "auth_method": "WHITELIST",
+  "cdr_location": {
+    "id": "LOC1",
+    "name": "Gent Zuid",
+    "address": "F.Rooseveltlaan 3A",
+    "city": "Gent",
+    "postal_code": "9000",
+    "country": "BEL",
+    "coordinates": {
+      "latitude": "3.729944",
+      "longitude": "51.047599"
+    },
+    "evse_uid": "3256",
+    "evse_id": "BE*BEC*E041503003",
+    "connector_id": "1",
+    "connector_standard": "IEC_62196_T2",
+    "connector_format": "SOCKET",
+    "connector_power_type": "AC_1_PHASE"
+  },
+  "currency": "EUR",
+  "tariffs": [
+    {
+      "country_code": "DE",
+      "party_id": "ALL",
+      "id": "T1",
+      "currency": "EUR",
+      "elements": [
+        {
+          "price_components": [
+            {
+              "type": "TIME",
+              "price": 2.0,
+              "vat": 10.0,
+              "step_size": 300
+            }
+          ],
+          "restrictions": {
+            "start_time": "09:00"
+          }
+        }
+      ],
+      "tax_included": "N/A",
+      "last_updated": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "charging_periods": [
+    {
+      "start_date_time": "2024-12-05T17:39:09Z",
+      "dimensions": [
+        {
+          "type": "TIME",
+          "volume": 1.973
+        }
+      ],
+      "tariff_id": "12"
+    }
+  ],
+  "total_cost": {
+    "before_taxes": 4.0,
+    "taxes": [
+      {
+        "name": "VAT",
+        "amount": 0.4
+      }
+    ]
+  },
+  "total_energy": 15.342,
+  "total_time": 1.973,
+  "total_time_cost": {
+    "before_taxes": 4.0,
+    "taxes": [
+      {
+        "name": "VAT",
+        "amount": 0.4
+      }
+    ]
+  },
+  "last_updated": "2024-12-05T20:02:13Z",
+  "signed_data": {
+    "encoding_method": "OCMF",
+    "encoding_method_version": 1,
+    "public_key": "cHVibGljIGtleQ==",
+    "signed_values": [
+      {
+        "nature": "Start",
+        "plain_data": "kWh 0.0",
+        "signed_data": "c2lnbmVk"
+      }
+    ],
+    "url": "https://example.com/verify"
+  },
+  "total_fixed_cost": {
+    "before_taxes": 1.5
+  },
+  "total_energy_cost": {
+    "before_taxes": 1.5
+  },
+  "total_parking_cost": {
+    "before_taxes": 1.5
+  },
+  "total_reservation_cost": {
+    "before_taxes": 1.5
+  },
+  "session_id": "S1",
+  "authorization_reference": "AUTH-1",
+  "meter_id": "M1",
+  "total_parking_time": 0.25,
+  "remark": "Stopped by the driver",
+  "invoice_reference_id": "INV-1",
+  "credit": true,
+  "credit_reference_id": "12345",
+  "home_charging_compensation": false
+}

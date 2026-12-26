@@ -377,14 +377,16 @@ func TestExamples_TariffsAreAccepted(t *testing.T) {
 	}
 }
 
-// Two examples of the spec break its own rules. In the EVSE, the Connector has
-// no power_type, and floor is not a field. The Tariff has no last_updated.
+// Three examples of the spec break its own rules. In the EVSE, the Connector
+// has no power_type, and floor is not a field. The Tariff has no last_updated.
+// The Tariff in the CDR has no tax_included.
 func TestExamples_BadOnesAreRefused(t *testing.T) {
 	t.Parallel()
 
 	all := allConstructors()
 
 	for file, class := range map[string]string{
+		"cdr_example.json":                   "CDR",
 		"location_put_example_add_evse.json": "EVSE",
 		"tariff_put_example.json":            "Tariff",
 	} {

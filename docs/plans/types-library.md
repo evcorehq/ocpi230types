@@ -143,7 +143,8 @@ The constructor of each class checks these. The spec states every one.
 | `TariffRestrictions` | The format of times and dates |
 | `Tariff` | At least one item in `elements` |
 | `TariffElement` | At least one item in `price_components`; with `reservation`, only `FLAT` and `TIME` price components |
-| `CDR` | A credit CDR needs `credit_reference_id`; any other CDR has an `id` of at most 36 characters; no dimension that the spec marks "Session Only" |
+| `CDR` | At least one item in `charging_periods`; a credit CDR needs `credit_reference_id`; any other CDR has an `id` of at most 36 characters; no dimension that the spec marks "Session Only" |
+| `ChargingPeriod`, `SignedData` | At least one item in `dimensions` and in `signed_values` |
 | `CdrDimension` | `STATE_OF_CHARGE` 0 to 100 |
 | `ChargingProfile`, `ChargingProfilePeriod` | At most one decimal in `min_charging_rate` and `limit` |
 
@@ -234,7 +235,7 @@ split by class.
 - [x] **13. Tariffs.** Run all the Tariff examples.
 - [x] **14. Sessions**, with the classes it shares with CDRs: `CdrToken`,
   `ChargingPeriod`, `CdrDimension` and `AuthMethod`.
-- [ ] **15. CDRs.** Run the CDR example.
+- [x] **15. CDRs.** Run the CDR example.
 - [ ] **16. Commands.**
 - [ ] **17. Charging Profiles, Hub Client Info and Invoice Reconciliation.**
 - [ ] **18. Exit gate.** Remove the list of missing classes from the

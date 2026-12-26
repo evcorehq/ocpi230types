@@ -173,13 +173,21 @@ type CDR struct {
 // It returns an error that joins one [*ValidationError] for each broken rule:
 //   - [ErrEmptyValue] if AuthMethod or ChargingPeriods is empty.
 //   - [ErrInvalidValue] if the spec does not list AuthMethod.
+//   - ErrInvalidValue if a dimension in ChargingPeriods has a type that is
+//     only for Sessions.
+//   - ErrEmptyValue if Credit is true and CreditReferenceId is nil.
+//   - ErrInvalidValue if Credit is not true and Id has more than 36
+//     characters.
 func NewCDR(fields CDRFields) (CDR, error) {
 	err := errors.Join(
+		checkCDRId(&fields),
 		checkEnum("auth_method", fields.AuthMethod, ParseAuthMethod),
 		checkNotEmpty(
 			chargingPeriodsField, "ChargingPeriod", cdrSection,
 			len(fields.ChargingPeriods),
 		),
+		checkCDRPeriods(fields.ChargingPeriods),
+		checkCredit(&fields),
 	)
 	if err != nil {
 		return CDR{}, err

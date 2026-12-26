@@ -327,6 +327,40 @@ func TestExamples_AreAccepted(t *testing.T) {
 	}
 }
 
+// Every constructor accepts an object with every field of its class, and each
+// accessor returns its field. The spec has no such example for these classes.
+func TestCompleteObjects_AreAccepted(t *testing.T) {
+	t.Parallel()
+
+	all := allConstructors()
+
+	for _, name := range []string{"Parking"} {
+		path := filepath.Join("testdata", "complete", name+".json")
+
+		text, err := os.ReadFile(path) //nolint:gosec // A file of testdata.
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		err = all.readJSON(name, text, "")
+		if err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+
+		var object map[string]any
+
+		err = json.Unmarshal(text, &object)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		count := all.fields(all.classes()[name]).NumField()
+		if len(object) != count {
+			t.Errorf("%s: got %d fields, want %d", name, len(object), count)
+		}
+	}
+}
+
 // The reader of the tests finds what a constructor cannot see.
 func TestExamples_ReaderReportsErrors(t *testing.T) {
 	t.Parallel()

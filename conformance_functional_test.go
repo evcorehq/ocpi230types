@@ -21,11 +21,10 @@ ChargingPeriod ChargingPreferences ChargingPreferencesResponse ChargingProfile
 ChargingProfilePeriod ChargingProfileResponse ChargingProfileResponseType
 ChargingProfileResult ChargingProfileResultType ChargingRateUnit
 ClearProfileResult ClientInfo CommandResponse CommandResponseType
-CommandResult CommandResultType CommandType ConnectionStatus DayOfWeek
-InvoiceReconciliationRecord PriceComponent PriceLimit
-ReservationRestrictionType ReserveNow Session SessionStatus SetChargingProfile
-SignedData SignedValue StartSession StopSession Tariff TariffDimensionType
-TariffElement TariffRestrictions TariffType TaxIncluded UnlockConnector
+CommandResult CommandResultType CommandType ConnectionStatus
+InvoiceReconciliationRecord PriceComponent PriceLimit ReserveNow Session
+SessionStatus SetChargingProfile SignedData SignedValue StartSession
+StopSession Tariff TariffElement TariffRestrictions UnlockConnector
 `
 
 // specLength matches the length of a spec type, for example "(36)".

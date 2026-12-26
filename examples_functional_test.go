@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -273,16 +274,21 @@ func valuesOf(parts []any, property string) []any {
 	return found
 }
 
-// Every constructor accepts the examples of the spec. Until the package has the
-// class of a whole example, the test reads the parts that it knows.
-func TestExamples_AreAccepted(t *testing.T) {
-	t.Parallel()
+// example is an object of a class in an example of the spec. The path leads to
+// the object, and is empty if the object is the whole example.
+type example struct{ file, class, path string }
 
+// examples returns the objects of the spec examples that the constructors
+// accept, apart from the Tariff examples.
+func examples() []example {
 	const (
 		cdr     = "cdr_example"
 		details = "BusinessDetails"
 		roles   = "roles business_details"
 		price   = "Price"
+		period  = "ChargingPeriod"
+		periods = "charging_periods"
+		data    = "data"
 		cost    = "total_cost"
 		energy  = "EnergyMix"
 		mix     = "energy_mix"
@@ -294,13 +300,11 @@ func TestExamples_AreAccepted(t *testing.T) {
 		token    = "Token"
 	)
 
-	all := allConstructors()
-
-	for _, example := range []struct{ file, class, path string }{
+	return []example{
 		{cdr, price, cost},
 		{cdr, "CdrLocation", "cdr_location"},
 		{cdr, "CdrToken", "cdr_token"},
-		{cdr, "ChargingPeriod", "charging_periods"},
+		{cdr, period, periods},
 		{"credentials_example", details, roles},
 		{"credentials_example2", details, roles},
 		{"credentials_example3", details, roles},
@@ -324,12 +328,24 @@ func TestExamples_AreAccepted(t *testing.T) {
 		{"session_example_1_simple_start", session, ""},
 		{"session_example_2_short_finished", session, ""},
 		{"session_patch_example_charging_period", price, cost},
+		{"session_patch_example_charging_period", period, periods},
 		{"session_patch_example_total_cost", price, cost},
 		{"token_example_1_app_user", token, ""},
 		{"token_example_2_full_rfid", token, ""},
 		{"token_put_example", token, ""},
+		{"transport_and_format_get_token_example", token, data},
+		{"transport_and_format_get_token_list_example", token, data},
 		{"type_displaytext_example", "DisplayText", ""},
-	} {
+	}
+}
+
+// Every constructor accepts the examples of the spec.
+func TestExamples_AreAccepted(t *testing.T) {
+	t.Parallel()
+
+	all := allConstructors()
+
+	for _, example := range examples() {
 		path := filepath.Join(specFolder, "examples", example.file+".json")
 
 		text, err := os.ReadFile(path) //nolint:gosec // A file of testdata.
@@ -377,19 +393,24 @@ func TestExamples_TariffsAreAccepted(t *testing.T) {
 	}
 }
 
-// Three examples of the spec break its own rules. In the EVSE, the Connector
-// has no power_type, and floor is not a field. The Tariff has no last_updated.
-// The Tariff in the CDR has no tax_included.
+// badExamples returns the class of each example that breaks the rules of the
+// spec. In the EVSE, the Connector has no power_type, and floor is not a field.
+// The Tariff has no last_updated. The Tariff in the CDR has no tax_included.
+func badExamples() map[string]string {
+	return map[string]string{
+		"cdr_example.json":                   "CDR",
+		"location_put_example_add_evse.json": "EVSE",
+		"tariff_put_example.json":            "Tariff",
+	}
+}
+
+// No constructor accepts an example that breaks the rules of the spec.
 func TestExamples_BadOnesAreRefused(t *testing.T) {
 	t.Parallel()
 
 	all := allConstructors()
 
-	for file, class := range map[string]string{
-		"cdr_example.json":                   "CDR",
-		"location_put_example_add_evse.json": "EVSE",
-		"tariff_put_example.json":            "Tariff",
-	} {
+	for file, class := range badExamples() {
 		path := filepath.Join(specFolder, "examples", file)
 
 		text, err := os.ReadFile(path) //nolint:gosec // A file of testdata.
@@ -401,6 +422,43 @@ func TestExamples_BadOnesAreRefused(t *testing.T) {
 		if !errors.Is(err, errMissing) && !errors.Is(err, errUnknown) &&
 			!errors.Is(err, errKind) {
 			t.Errorf("%s: got %v, want an error of the reader", file, err)
+		}
+	}
+}
+
+// The tests read every example of the spec, apart from those without a whole
+// object of a class in the package.
+func TestExamples_AreAllRead(t *testing.T) {
+	t.Parallel()
+
+	known := []string{
+		"location_patch_example_location.json",
+		"location_patch_example_remove_evse.json",
+		"location_patch_example_status.json",
+		"location_patch_example_tariff.json",
+		"token_patch_example.json",
+		"transport_and_format_version_details_example.json",
+		"transport_and_format_version_info_example.json",
+		"version_details_example.json",
+		"version_details_example2.json",
+		"versions_info_example.json",
+	}
+
+	for _, example := range examples() {
+		known = append(known, example.file+".json")
+	}
+
+	known = slices.AppendSeq(known, maps.Keys(badExamples()))
+
+	files, err := os.ReadDir(filepath.Join(specFolder, "examples"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, file := range files {
+		name := file.Name()
+		if !strings.HasPrefix(name, "tariff") && !slices.Contains(known, name) {
+			t.Errorf("no test reads %s", name)
 		}
 	}
 }

@@ -1,15 +1,15 @@
 // Package ocpi230types implements the classes, the enums and the base types
 // that the modules of OCPI 2.3.0 Edition 2 define.
 //
-// The package is in development. The plan in docs/plans/types-library.md lists
-// the work.
+// The package has every class and enum of the modules. Before v1.0.0, the API
+// can change.
 //
 // # Strings
 //
 // Each length of string is a type, for example [String64] for string(64).
 // [String] has no maximum length. The CiString types, for example [CiString3],
-// follow the same pattern and ignore case: compare two values with Equal. A
-// length is added together with the first class that uses it.
+// follow the same pattern and ignore case: compare two values with Equal. The
+// package has the lengths that the classes use.
 //
 // # Numbers, dates and URLs
 //

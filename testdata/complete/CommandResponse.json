@@ -1,0 +1,10 @@
+{
+  "result": "ACCEPTED",
+  "timeout": 30,
+  "message": [
+    {
+      "language": "en",
+      "text": "Accepted"
+    }
+  ]
+}

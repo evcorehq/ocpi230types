@@ -26,6 +26,8 @@ with the section names of Conventional Changelog. The project follows
 - Add the classes `SignedData` and `SignedValue`.
 - Add the types `String20` and `CiString39`, and the class `CdrLocation`.
 - Add the class `CDR`.
+- Add the enums `CommandResponseType`, `CommandResultType` and `CommandType`.
+- Add the classes `CommandResponse` and `CommandResult`.
 
 ## [v0.2.0] - 2026-12-26
 

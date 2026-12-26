@@ -18,10 +18,9 @@ const missingTypes = `
 ActiveChargingProfile ActiveChargingProfileResult CancelReservation
 ChargingProfile ChargingProfilePeriod ChargingProfileResponse
 ChargingProfileResponseType ChargingProfileResult ChargingProfileResultType
-ChargingRateUnit ClearProfileResult ClientInfo CommandResponse
-CommandResponseType CommandResult CommandResultType CommandType
-ConnectionStatus InvoiceReconciliationRecord ReserveNow SetChargingProfile
-StartSession StopSession UnlockConnector
+ChargingRateUnit ClearProfileResult ClientInfo ConnectionStatus
+InvoiceReconciliationRecord ReserveNow SetChargingProfile StartSession
+StopSession UnlockConnector
 `
 
 // specLength matches the length of a spec type, for example "(36)".

@@ -238,7 +238,7 @@ split by class.
   `ChargingPeriod`, `CdrDimension` and `AuthMethod`.
 - [x] **15. CDRs.** Run the CDR example.
 - [x] **16. Commands.**
-- [ ] **17. Charging Profiles, Hub Client Info and Invoice Reconciliation.**
+- [x] **17. Charging Profiles, Hub Client Info and Invoice Reconciliation.**
 - [ ] **18. Exit gate.** Remove the list of missing classes from the
   conformance test. The constructors accept every example, apart from the
   known bad ones.

@@ -1,0 +1,13 @@
+{
+  "encoding_method": "OCMF",
+  "encoding_method_version": 1,
+  "public_key": "cHVibGljIGtleQ==",
+  "signed_values": [
+    {
+      "nature": "Start",
+      "plain_data": "kWh 0.0",
+      "signed_data": "c2lnbmVk"
+    }
+  ],
+  "url": "https://example.com/verify"
+}

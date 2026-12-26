@@ -21,7 +21,7 @@ ChargingProfileResponseType ChargingProfileResult ChargingProfileResultType
 ChargingRateUnit ClearProfileResult ClientInfo CommandResponse
 CommandResponseType CommandResult CommandResultType CommandType
 ConnectionStatus InvoiceReconciliationRecord ReserveNow SetChargingProfile
-SignedData SignedValue StartSession StopSession UnlockConnector
+StartSession StopSession UnlockConnector
 `
 
 // specLength matches the length of a spec type, for example "(36)".

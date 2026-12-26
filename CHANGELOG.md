@@ -22,6 +22,8 @@ with the section names of Conventional Changelog. The project follows
   and `SessionStatus`.
 - Add the classes `CdrDimension`, `CdrToken` and `ChargingPeriod`.
 - Add the classes `ChargingPreferences` and `Session`.
+- Add the types `String5000` and `CiString32`.
+- Add the classes `SignedData` and `SignedValue`.
 
 ## [v0.2.0] - 2026-12-26
 

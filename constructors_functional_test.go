@@ -47,6 +47,7 @@ func allConstructors() constructors {
 		ocpi230types.NewImage,
 		ocpi230types.NewNumber,
 		ocpi230types.NewPrice,
+		ocpi230types.NewPublishTokenType,
 		ocpi230types.NewRegularHours,
 		ocpi230types.NewStatusSchedule,
 		ocpi230types.NewString2,

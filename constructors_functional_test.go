@@ -108,6 +108,7 @@ func classConstructors() []any {
 		ocpi230types.NewGeoLocation,
 		ocpi230types.NewHours,
 		ocpi230types.NewImage,
+		ocpi230types.NewLocation,
 		ocpi230types.NewParking,
 		ocpi230types.NewPrice,
 		ocpi230types.NewPublishTokenType,

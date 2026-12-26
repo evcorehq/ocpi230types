@@ -82,7 +82,7 @@ func checkTokenFields(fields *PublishTokenTypeFields) error {
 	if fields.Uid == nil && fields.VisualNumber == nil &&
 		fields.GroupId == nil {
 		errs = append(errs, inField("uid", refused(
-			"CiString(36)", "", "At least one of the following fields SHALL "+
+			identifierType, "", "At least one of the following fields SHALL "+
 				"be set: uid, visual_number, or group_id", section,
 		)))
 	}

@@ -15,8 +15,7 @@ import (
 // does not have yet. The list only gets shorter: remove a name together with
 // the change that adds its type.
 const missingTypes = `
-ActiveChargingProfile ActiveChargingProfileResult ClientInfo ConnectionStatus
-InvoiceReconciliationRecord SetChargingProfile
+ClientInfo ConnectionStatus InvoiceReconciliationRecord
 `
 
 // specLength matches the length of a spec type, for example "(36)".

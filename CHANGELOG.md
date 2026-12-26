@@ -35,6 +35,8 @@ with the section names of Conventional Changelog. The project follows
 - Add the enums `ChargingProfileResponseType` and `ChargingProfileResultType`.
 - Add the classes `ChargingProfileResponse`, `ChargingProfileResult` and
   `ClearProfileResult`.
+- Add the classes `ActiveChargingProfile`, `ActiveChargingProfileResult` and
+  `SetChargingProfile`.
 
 ## [v0.2.0] - 2026-12-26
 

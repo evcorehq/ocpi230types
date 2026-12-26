@@ -72,6 +72,7 @@ func typeConstructors() []any {
 // enumConstructors returns the constructors of the enums.
 func enumConstructors() []any {
 	return []any{
+		ocpi230types.ParseAllowedType,
 		ocpi230types.ParseCapability,
 		ocpi230types.ParseConnectorCapability,
 		ocpi230types.ParseConnectorFormat,
@@ -85,10 +86,12 @@ func enumConstructors() []any {
 		ocpi230types.ParseParkingRestriction,
 		ocpi230types.ParseParkingType,
 		ocpi230types.ParsePowerType,
+		ocpi230types.ParseProfileType,
 		ocpi230types.ParseRole,
 		ocpi230types.ParseStatus,
 		ocpi230types.ParseTokenType,
 		ocpi230types.ParseVehicleType,
+		ocpi230types.ParseWhitelistType,
 	}
 }
 
@@ -101,6 +104,7 @@ func classConstructors() []any {
 		ocpi230types.NewDisplayText,
 		ocpi230types.NewEVSE,
 		ocpi230types.NewEVSEParking,
+		ocpi230types.NewEnergyContract,
 		ocpi230types.NewEnergyMix,
 		ocpi230types.NewEnergySource,
 		ocpi230types.NewEnvironmentalImpact,
@@ -109,6 +113,7 @@ func classConstructors() []any {
 		ocpi230types.NewHours,
 		ocpi230types.NewImage,
 		ocpi230types.NewLocation,
+		ocpi230types.NewLocationReferences,
 		ocpi230types.NewParking,
 		ocpi230types.NewPrice,
 		ocpi230types.NewPublishTokenType,

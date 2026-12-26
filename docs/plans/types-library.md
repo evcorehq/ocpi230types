@@ -220,7 +220,7 @@ split by class.
 ### Release v0.2.0: Locations, for M4
 
 - [x] **9. Enums of Locations**, 14 left, and `TokenType`.
-- [ ] **10. Small classes:** positions, hours, energy mix, status schedule,
+- [x] **10. Small classes:** positions, hours, energy mix, status schedule,
   `EVSEParking` and `PublishTokenType`.
 - [ ] **11. `Connector`, `EVSE`, `Parking` and `Location`.** Run every Location
   example.

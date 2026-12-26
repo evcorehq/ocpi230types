@@ -3,6 +3,7 @@
 package ocpi230types_test
 
 import (
+	"maps"
 	"reflect"
 	"regexp"
 	"slices"
@@ -22,16 +23,16 @@ ChargingProfilePeriod ChargingProfileResponse ChargingProfileResponseType
 ChargingProfileResult ChargingProfileResultType ChargingRateUnit
 ClearProfileResult ClientInfo CommandResponse CommandResponseType
 CommandResult CommandResultType CommandType ConnectionStatus Connector
-ConnectorCapability ConnectorFormat ConnectorType DayOfWeek EVSE EVSEParking
-EVSEPosition EnergyContract EnergyMix EnergySource EnergySourceCategory
-EnvironmentalImpact EnvironmentalImpactCategory ExceptionalPeriod Facility
-GeoLocation Hours InvoiceReconciliationRecord Location LocationReferences
-Parking ParkingDirection ParkingRestriction ParkingType PowerType
-PriceComponent PriceLimit ProfileType PublishTokenType RegularHours
-ReservationRestrictionType ReserveNow Session SessionStatus SetChargingProfile
-SignedData SignedValue StartSession Status StatusSchedule StopSession Tariff
-TariffDimensionType TariffElement TariffRestrictions TariffType TaxIncluded
-Token TokenType UnlockConnector VehicleType WhitelistType
+DayOfWeek EVSE EVSEParking EVSEPosition EnergyContract EnergyMix EnergySource
+EnergySourceCategory EnvironmentalImpact EnvironmentalImpactCategory
+ExceptionalPeriod Facility GeoLocation Hours InvoiceReconciliationRecord
+Location LocationReferences Parking ParkingDirection ParkingRestriction
+ParkingType PriceComponent PriceLimit ProfileType PublishTokenType
+RegularHours ReservationRestrictionType ReserveNow Session SessionStatus
+SetChargingProfile SignedData SignedValue StartSession Status StatusSchedule
+StopSession Tariff TariffDimensionType TariffElement TariffRestrictions
+TariffType TaxIncluded Token TokenType UnlockConnector VehicleType
+WhitelistType
 `
 
 // specLength matches the length of a spec type, for example "(36)".
@@ -151,15 +152,11 @@ func TestTypes_AreThoseOfTheSpec(t *testing.T) {
 	t.Parallel()
 
 	tables := readSpecTables(t)
+	all := allConstructors()
+
 	got := strings.Fields(missingTypes)
-
-	for name := range allConstructors().classes() {
-		got = append(got, name)
-	}
-
-	for name := range enumChecks() {
-		got = append(got, name)
-	}
+	got = slices.AppendSeq(got, maps.Keys(all.classes()))
+	got = slices.AppendSeq(got, maps.Keys(all.enums()))
 
 	want := tables.names()
 

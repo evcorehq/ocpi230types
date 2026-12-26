@@ -45,7 +45,11 @@ func allConstructors() constructors {
 		ocpi230types.NewString512,
 		ocpi230types.NewTaxAmount,
 		ocpi230types.NewURL,
+		ocpi230types.ParseConnectorCapability,
+		ocpi230types.ParseConnectorFormat,
+		ocpi230types.ParseConnectorType,
 		ocpi230types.ParseImageCategory,
+		ocpi230types.ParsePowerType,
 		ocpi230types.ParseRole,
 	} {
 		value := reflect.ValueOf(constructor)
@@ -58,15 +62,31 @@ func allConstructors() constructors {
 // classes returns the class types by name: those whose constructor takes a
 // struct of fields.
 func (c constructors) classes() map[string]reflect.Type {
-	classes := make(map[string]reflect.Type)
+	return c.named(func(constructor reflect.Type) bool {
+		return constructor.In(onlyInput).Kind() == reflect.Struct
+	})
+}
 
-	for class, constructor := range c {
-		if constructor.Type().In(onlyInput).Kind() == reflect.Struct {
-			classes[class.Name()] = class
+// enums returns the enum types by name: the string types.
+func (c constructors) enums() map[string]reflect.Type {
+	return c.named(func(constructor reflect.Type) bool {
+		return constructor.Out(resultValue).Kind() == reflect.String
+	})
+}
+
+// named returns by name the types whose constructor matches.
+func (c constructors) named(
+	matches func(constructor reflect.Type) bool,
+) map[string]reflect.Type {
+	types := make(map[string]reflect.Type)
+
+	for typ, constructor := range c {
+		if matches(constructor.Type()) {
+			types[typ.Name()] = typ
 		}
 	}
 
-	return classes
+	return types
 }
 
 // fields returns the struct of fields that the constructor of class takes.

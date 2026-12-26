@@ -99,6 +99,7 @@ func classConstructors() []any {
 		ocpi230types.NewBusinessDetails,
 		ocpi230types.NewConnector,
 		ocpi230types.NewDisplayText,
+		ocpi230types.NewEVSE,
 		ocpi230types.NewEVSEParking,
 		ocpi230types.NewEnergyMix,
 		ocpi230types.NewEnergySource,

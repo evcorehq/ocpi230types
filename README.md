@@ -7,7 +7,7 @@
 
 `ocpi230types` holds the types of OCPI 2.3.0 Edition 2 in Go.
 
-> **Status:** in development, before v1.0.0. The API can change in any
+> **Status:** complete, before v1.0.0. The API can still change in any
 > commit. [CHANGELOG.md](CHANGELOG.md) lists each change.
 
 ## Overview
@@ -16,8 +16,8 @@ The library gives one Go type to each class, enum and base type that the
 modules of OCPI 2.3.0 Edition 2 define. A constructor checks the rules that the
 spec states and returns an error for each one that a value breaks.
 
-The [plan](docs/plans/types-library.md) lists the work. [doc.go](doc.go)
-describes the types that exist today.
+[doc.go](doc.go) describes the types. The
+[plan](docs/plans/types-library.md) explains the choices behind them.
 
 | It does | It never does, and where that lives |
 | --- | --- |

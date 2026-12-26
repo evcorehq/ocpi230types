@@ -11,13 +11,6 @@ import (
 	"testing"
 )
 
-// missingTypes lists the classes and the enums of the spec that the package
-// does not have yet. The list only gets shorter: remove a name together with
-// the change that adds its type.
-const missingTypes = `
-
-`
-
 // specLength matches the length of a spec type, for example "(36)".
 var specLength = regexp.MustCompile(`[(\[](\d+)[)\]]$`)
 
@@ -129,16 +122,14 @@ func TestClasses_MatchTheSpec(t *testing.T) {
 	}
 }
 
-// The package has every class and enum of the spec, except missingTypes, and
-// no others.
+// The package has every class and enum of the spec, and no others.
 func TestTypes_AreThoseOfTheSpec(t *testing.T) {
 	t.Parallel()
 
 	tables := readSpecTables(t)
 	all := allConstructors()
 
-	got := strings.Fields(missingTypes)
-	got = slices.AppendSeq(got, maps.Keys(all.classes()))
+	got := slices.Collect(maps.Keys(all.classes()))
 	got = slices.AppendSeq(got, maps.Keys(all.enums()))
 
 	want := tables.names()

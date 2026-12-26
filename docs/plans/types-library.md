@@ -232,7 +232,7 @@ split by class.
 
 - [x] **12. Tokens**, with `ProfileType` from Sessions.
 - [x] **13. Tariffs.** Run all the Tariff examples.
-- [ ] **14. Sessions**, with the classes it shares with CDRs: `CdrToken`,
+- [x] **14. Sessions**, with the classes it shares with CDRs: `CdrToken`,
   `ChargingPeriod`, `CdrDimension` and `AuthMethod`.
 - [ ] **15. CDRs.** Run the CDR example.
 - [ ] **16. Commands.**

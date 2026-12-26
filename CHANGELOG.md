@@ -32,6 +32,9 @@ with the section names of Conventional Changelog. The project follows
 - Add the classes `CancelReservation`, `StopSession` and `UnlockConnector`.
 - Add the enum `ChargingRateUnit` and the classes `ChargingProfile` and
   `ChargingProfilePeriod`.
+- Add the enums `ChargingProfileResponseType` and `ChargingProfileResultType`.
+- Add the classes `ChargingProfileResponse`, `ChargingProfileResult` and
+  `ClearProfileResult`.
 
 ## [v0.2.0] - 2026-12-26
 

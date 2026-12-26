@@ -141,7 +141,7 @@ The constructor of each class checks these. The spec states every one.
 | `GeoLocation`, `AdditionalGeoLocation` | The format of `latitude` and `longitude` |
 | `EnergySource` | `percentage` 0 to 100 |
 | `TariffRestrictions` | The format of times and dates |
-| `TariffElement` | With `reservation`, only `FLAT` and `TIME` price components |
+| `TariffElement` | At least one item in `price_components`; with `reservation`, only `FLAT` and `TIME` price components |
 | `CDR` | A credit CDR needs `credit_reference_id`; any other CDR has an `id` of at most 36 characters; no dimension that the spec marks "Session Only" |
 | `CdrDimension` | `STATE_OF_CHARGE` 0 to 100 |
 | `ChargingProfile`, `ChargingProfilePeriod` | At most one decimal in `min_charging_rate` and `limit` |

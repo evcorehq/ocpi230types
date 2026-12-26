@@ -16,6 +16,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the enums `DayOfWeek`, `ReservationRestrictionType`,
   `TariffDimensionType`, `TariffType` and `TaxIncluded`.
 - Add the class `TariffRestrictions`.
+- Add the classes `PriceComponent` and `TariffElement`.
 
 ## [v0.2.0] - 2026-12-26
 

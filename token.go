@@ -99,7 +99,7 @@ type Token struct {
 //     it is set, is a value that the spec does not list.
 func NewToken(fields TokenFields) (Token, error) {
 	err := errors.Join(
-		checkEnum(tokenTypeField, fields.Type, ParseTokenType),
+		checkEnum(typeField, fields.Type, ParseTokenType),
 		checkEnum("whitelist", fields.Whitelist, ParseWhitelistType),
 		checkOptionalEnum(
 			"default_profile_type", fields.DefaultProfileType, ParseProfileType,
@@ -183,7 +183,7 @@ func (t Token) String() string {
 	text.add("country_code", t.countryCode)
 	text.add("party_id", t.partyId)
 	text.add("uid", t.uid)
-	text.add(tokenTypeField, t.kind)
+	text.add(typeField, t.kind)
 	text.add("contract_id", t.contractId)
 	addOptional(text, "visual_number", t.visualNumber)
 	text.add("issuer", t.issuer)

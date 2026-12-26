@@ -279,6 +279,7 @@ func TestExamples_AreAccepted(t *testing.T) {
 	t.Parallel()
 
 	const (
+		cdr     = "cdr_example"
 		details = "BusinessDetails"
 		roles   = "roles business_details"
 		price   = "Price"
@@ -295,7 +296,9 @@ func TestExamples_AreAccepted(t *testing.T) {
 	all := allConstructors()
 
 	for _, example := range []struct{ file, class, path string }{
-		{"cdr_example", price, cost},
+		{cdr, price, cost},
+		{cdr, "CdrToken", "cdr_token"},
+		{cdr, "ChargingPeriod", "charging_periods"},
 		{"credentials_example", details, roles},
 		{"credentials_example2", details, roles},
 		{"credentials_example3", details, roles},

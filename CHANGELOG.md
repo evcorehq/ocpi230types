@@ -20,6 +20,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the classes `PriceLimit` and `Tariff`.
 - Add the enums `AuthMethod`, `CdrDimensionType`, `ChargingPreferencesResponse`
   and `SessionStatus`.
+- Add the classes `CdrDimension`, `CdrToken` and `ChargingPeriod`.
 
 ## [v0.2.0] - 2026-12-26
 

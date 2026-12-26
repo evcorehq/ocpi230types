@@ -1,0 +1,29 @@
+{
+  "id": "P1",
+  "physical_reference": "A-12",
+  "vehicle_types": ["PERSONAL_VEHICLE", "DISABLED"],
+  "max_vehicle_weight": 3500,
+  "max_vehicle_height": 210.5,
+  "max_vehicle_length": 550,
+  "max_vehicle_width": 220,
+  "parking_space_length": 600,
+  "parking_space_width": 350,
+  "dangerous_goods_allowed": false,
+  "direction": "PERPENDICULAR",
+  "drive_through": false,
+  "restricted_to_type": true,
+  "reservation_required": false,
+  "time_limit": 120,
+  "roofed": true,
+  "images": [
+    {
+      "url": "https://example.com/p1.png",
+      "category": "LOCATION",
+      "type": "png"
+    }
+  ],
+  "lighting": true,
+  "refrigeration_outlet": false,
+  "standards": ["PAS 1899"],
+  "apds_reference": "place-1"
+}

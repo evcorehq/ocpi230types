@@ -134,6 +134,7 @@ The constructor of each class checks these. The spec states every one.
 | --- | --- |
 | `Location` | `publish_allowed_to` only when `publish` is false; `id` unique in `parking_places` |
 | `EVSE` | At least one item in `connectors`; `id` unique in `connectors` |
+| `Parking` | At least one item in `vehicle_types` |
 | `PublishTokenType` | At least one of `uid`, `visual_number` and `group_id`; `uid` needs `type`; `visual_number` needs `issuer` |
 | `Hours` | `regular_hours` if, and only if, `twentyfourseven` is false |
 | `RegularHours` | `weekday` 1 to 7; the time format; `period_end` later than `period_begin` |

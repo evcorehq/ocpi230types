@@ -67,6 +67,13 @@ func (c *classText) addBool(field string, value bool) {
 	c.addText(field, strconv.FormatBool(value))
 }
 
+// addOptionalBool writes a boolean field if value is not nil.
+func (c *classText) addOptionalBool(field string, value *bool) {
+	if value != nil {
+		c.addBool(field, *value)
+	}
+}
+
 // addInt writes a number field.
 func (c *classText) addInt(field string, value int) {
 	c.addText(field, strconv.Itoa(value))

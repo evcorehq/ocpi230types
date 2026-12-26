@@ -2,6 +2,7 @@ package ocpi230types
 
 import (
 	"fmt"
+	"math/big"
 	"regexp"
 	"strconv"
 	"strings"
@@ -24,6 +25,10 @@ const (
 	minusSign = "-"
 	// exponentSign starts the exponent, in lower case.
 	exponentSign = "e"
+	// wholeNumber is the denominator of a number without a fraction.
+	wholeNumber = 1
+	// equalNumbers is what Cmp of math/big returns for two equal numbers.
+	equalNumbers = 0
 )
 
 // numberShape matches a JSON number (RFC 8259, section 6).
@@ -136,4 +141,12 @@ func (n Number) String() string {
 	}
 
 	return n.value
+}
+
+// isBetween reports whether low <= n <= high.
+func (n Number) isBetween(low, high int64) bool {
+	value, ok := new(big.Rat).SetString(n.String())
+
+	return ok && value.Cmp(big.NewRat(low, wholeNumber)) >= equalNumbers &&
+		value.Cmp(big.NewRat(high, wholeNumber)) <= equalNumbers
 }

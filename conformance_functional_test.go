@@ -15,19 +15,17 @@ import (
 // does not have yet. The list only gets shorter: remove a name together with
 // the change that adds its type.
 const missingTypes = `
-ActiveChargingProfile ActiveChargingProfileResult AllowedType AuthMethod
-AuthorizationInfo CDR CancelReservation CdrDimension CdrDimensionType
-CdrLocation CdrToken ChargingPeriod ChargingPreferences
-ChargingPreferencesResponse ChargingProfile ChargingProfilePeriod
-ChargingProfileResponse ChargingProfileResponseType ChargingProfileResult
-ChargingProfileResultType ChargingRateUnit ClearProfileResult ClientInfo
-CommandResponse CommandResponseType CommandResult CommandResultType
-CommandType ConnectionStatus DayOfWeek EnergyContract
-InvoiceReconciliationRecord LocationReferences PriceComponent PriceLimit
-ProfileType ReservationRestrictionType ReserveNow Session SessionStatus
-SetChargingProfile SignedData SignedValue StartSession StopSession Tariff
-TariffDimensionType TariffElement TariffRestrictions TariffType TaxIncluded
-Token UnlockConnector WhitelistType
+ActiveChargingProfile ActiveChargingProfileResult AuthMethod AuthorizationInfo
+CDR CancelReservation CdrDimension CdrDimensionType CdrLocation CdrToken
+ChargingPeriod ChargingPreferences ChargingPreferencesResponse ChargingProfile
+ChargingProfilePeriod ChargingProfileResponse ChargingProfileResponseType
+ChargingProfileResult ChargingProfileResultType ChargingRateUnit
+ClearProfileResult ClientInfo CommandResponse CommandResponseType
+CommandResult CommandResultType CommandType ConnectionStatus DayOfWeek
+InvoiceReconciliationRecord PriceComponent PriceLimit
+ReservationRestrictionType ReserveNow Session SessionStatus SetChargingProfile
+SignedData SignedValue StartSession StopSession Tariff TariffDimensionType
+TariffElement TariffRestrictions TariffType TaxIncluded Token UnlockConnector
 `
 
 // specLength matches the length of a spec type, for example "(36)".

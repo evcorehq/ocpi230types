@@ -361,7 +361,9 @@ func TestCompleteObjects_AreAccepted(t *testing.T) {
 
 	all := allConstructors()
 
-	for _, name := range []string{"Location", "Parking"} {
+	for _, name := range []string{
+		"EnergyContract", "Location", "LocationReferences", "Parking",
+	} {
 		path := filepath.Join("testdata", "complete", name+".json")
 
 		text, err := os.ReadFile(path) //nolint:gosec // A file of testdata.

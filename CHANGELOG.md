@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- Add the enums `AllowedType`, `ProfileType` and `WhitelistType`.
+- Add the classes `EnergyContract` and `LocationReferences`.
+
 ## [v0.2.0] - 2026-12-26
 
 The Locations module: `Location`, `EVSE`, `Connector`, `Parking` and

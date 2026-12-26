@@ -15,14 +15,13 @@ import (
 // does not have yet. The list only gets shorter: remove a name together with
 // the change that adds its type.
 const missingTypes = `
-ActiveChargingProfile ActiveChargingProfileResult AuthMethod CDR
-CancelReservation CdrDimension CdrDimensionType CdrLocation CdrToken
-ChargingPeriod ChargingPreferences ChargingPreferencesResponse ChargingProfile
-ChargingProfilePeriod ChargingProfileResponse ChargingProfileResponseType
-ChargingProfileResult ChargingProfileResultType ChargingRateUnit
-ClearProfileResult ClientInfo CommandResponse CommandResponseType
-CommandResult CommandResultType CommandType ConnectionStatus
-InvoiceReconciliationRecord ReserveNow Session SessionStatus
+ActiveChargingProfile ActiveChargingProfileResult CDR CancelReservation
+CdrDimension CdrLocation CdrToken ChargingPeriod ChargingPreferences
+ChargingProfile ChargingProfilePeriod ChargingProfileResponse
+ChargingProfileResponseType ChargingProfileResult ChargingProfileResultType
+ChargingRateUnit ClearProfileResult ClientInfo CommandResponse
+CommandResponseType CommandResult CommandResultType CommandType
+ConnectionStatus InvoiceReconciliationRecord ReserveNow Session
 SetChargingProfile SignedData SignedValue StartSession StopSession
 UnlockConnector
 `

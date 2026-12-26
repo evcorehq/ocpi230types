@@ -150,3 +150,11 @@ func (n Number) isBetween(low, high int64) bool {
 	return ok && value.Cmp(big.NewRat(low, wholeNumber)) >= equalNumbers &&
 		value.Cmp(big.NewRat(high, wholeNumber)) <= equalNumbers
 }
+
+// hasAtMostDecimals reports whether n has at most limit decimals. Zeros at the
+// end do not count.
+func (n Number) hasAtMostDecimals(limit int) bool {
+	_, decimals, _ := strings.Cut(n.String(), ".")
+
+	return len(decimals) <= limit
+}

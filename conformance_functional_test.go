@@ -15,9 +15,8 @@ import (
 // does not have yet. The list only gets shorter: remove a name together with
 // the change that adds its type.
 const missingTypes = `
-ActiveChargingProfile ActiveChargingProfileResult ChargingProfile
-ChargingProfilePeriod ChargingProfileResponse ChargingProfileResponseType
-ChargingProfileResult ChargingProfileResultType ChargingRateUnit
+ActiveChargingProfile ActiveChargingProfileResult ChargingProfileResponse
+ChargingProfileResponseType ChargingProfileResult ChargingProfileResultType
 ClearProfileResult ClientInfo ConnectionStatus InvoiceReconciliationRecord
 SetChargingProfile
 `

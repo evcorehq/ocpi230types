@@ -339,22 +339,62 @@ func TestExamples_AreAccepted(t *testing.T) {
 	}
 }
 
-// The spec has an example of an EVSE that breaks its own rules: the Connector
-// has no power_type, and floor is not a field of an EVSE.
-func TestExamples_BadEVSEIsRefused(t *testing.T) {
+// Every Tariff example is accepted, apart from tariff_put_example, which is in
+// TestExamples_BadOnesAreRefused.
+func TestExamples_TariffsAreAccepted(t *testing.T) {
 	t.Parallel()
 
-	const file = "location_put_example_add_evse.json"
+	const count = 22
 
-	text, err := os.ReadFile(filepath.Join(specFolder, "examples", file))
-	if err != nil {
-		t.Fatal(err)
+	all := allConstructors()
+
+	files, err := filepath.Glob(
+		filepath.Join(specFolder, "examples", "tariff*.json"),
+	)
+	if err != nil || len(files) != count {
+		t.Fatalf("got %d files, want %d: %v", len(files), count, err)
 	}
 
-	err = allConstructors().readJSON("EVSE", text, "")
-	if !errors.Is(err, errMissing) && !errors.Is(err, errUnknown) &&
-		!errors.Is(err, errKind) {
-		t.Errorf("got %v, want an error of the reader", err)
+	for _, file := range files {
+		if strings.HasSuffix(file, "tariff_put_example.json") {
+			continue
+		}
+
+		text, err := os.ReadFile(file) //nolint:gosec // A file of testdata.
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		err = all.readJSON("Tariff", text, "")
+		if err != nil {
+			t.Errorf("%s: %v", file, err)
+		}
+	}
+}
+
+// Two examples of the spec break its own rules. In the EVSE, the Connector has
+// no power_type, and floor is not a field. The Tariff has no last_updated.
+func TestExamples_BadOnesAreRefused(t *testing.T) {
+	t.Parallel()
+
+	all := allConstructors()
+
+	for file, class := range map[string]string{
+		"location_put_example_add_evse.json": "EVSE",
+		"tariff_put_example.json":            "Tariff",
+	} {
+		path := filepath.Join(specFolder, "examples", file)
+
+		text, err := os.ReadFile(path) //nolint:gosec // A file of testdata.
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		err = all.readJSON(class, text, "")
+		if !errors.Is(err, errMissing) && !errors.Is(err, errUnknown) &&
+			!errors.Is(err, errKind) {
+			t.Errorf("%s: got %v, want an error of the reader", file, err)
+		}
 	}
 }
 
@@ -367,7 +407,8 @@ func TestCompleteObjects_AreAccepted(t *testing.T) {
 
 	for _, name := range []string{
 		"AuthorizationInfo", "EnergyContract", "Location",
-		"LocationReferences", "Parking", "TariffRestrictions",
+		"LocationReferences", "Parking", "Tariff",
+		"TariffRestrictions",
 	} {
 		path := filepath.Join("testdata", "complete", name+".json")
 

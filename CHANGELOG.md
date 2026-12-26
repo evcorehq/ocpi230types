@@ -17,6 +17,7 @@ with the section names of Conventional Changelog. The project follows
   `TariffDimensionType`, `TariffType` and `TaxIncluded`.
 - Add the class `TariffRestrictions`.
 - Add the classes `PriceComponent` and `TariffElement`.
+- Add the classes `PriceLimit` and `Tariff`.
 
 ## [v0.2.0] - 2026-12-26
 

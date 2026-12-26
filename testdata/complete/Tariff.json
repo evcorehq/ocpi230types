@@ -1,0 +1,43 @@
+{
+  "country_code": "DE",
+  "party_id": "ALL",
+  "id": "T1",
+  "currency": "EUR",
+  "type": "REGULAR",
+  "tariff_alt_text": [
+    {
+      "language": "en",
+      "text": "2.00 euro per hour"
+    }
+  ],
+  "tariff_alt_url": "https://example.com/tariffs/T1",
+  "min_price": {
+    "before_taxes": 0.5,
+    "after_taxes": 0.55
+  },
+  "max_price": {
+    "before_taxes": 10
+  },
+  "elements": [
+    {
+      "price_components": [
+        {
+          "type": "TIME",
+          "price": 2.0,
+          "vat": 10.0,
+          "step_size": 300
+        }
+      ],
+      "restrictions": {
+        "start_time": "09:00"
+      }
+    }
+  ],
+  "tax_included": "N/A",
+  "start_date_time": "2024-01-01T00:00:00Z",
+  "end_date_time": "2025-01-01T00:00:00Z",
+  "energy_mix": {
+    "is_green_energy": true
+  },
+  "last_updated": "2024-01-01T00:00:00Z"
+}

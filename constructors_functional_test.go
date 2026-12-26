@@ -99,6 +99,7 @@ func enumConstructors() []any {
 func classConstructors() []any {
 	return []any{
 		ocpi230types.NewAdditionalGeoLocation,
+		ocpi230types.NewAuthorizationInfo,
 		ocpi230types.NewBusinessDetails,
 		ocpi230types.NewConnector,
 		ocpi230types.NewDisplayText,
@@ -120,6 +121,7 @@ func classConstructors() []any {
 		ocpi230types.NewRegularHours,
 		ocpi230types.NewStatusSchedule,
 		ocpi230types.NewTaxAmount,
+		ocpi230types.NewToken,
 	}
 }
 

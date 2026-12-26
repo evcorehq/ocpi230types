@@ -15,8 +15,8 @@ import (
 // does not have yet. The list only gets shorter: remove a name together with
 // the change that adds its type.
 const missingTypes = `
-ActiveChargingProfile ActiveChargingProfileResult AuthMethod AuthorizationInfo
-CDR CancelReservation CdrDimension CdrDimensionType CdrLocation CdrToken
+ActiveChargingProfile ActiveChargingProfileResult AuthMethod CDR
+CancelReservation CdrDimension CdrDimensionType CdrLocation CdrToken
 ChargingPeriod ChargingPreferences ChargingPreferencesResponse ChargingProfile
 ChargingProfilePeriod ChargingProfileResponse ChargingProfileResponseType
 ChargingProfileResult ChargingProfileResultType ChargingRateUnit
@@ -25,7 +25,7 @@ CommandResult CommandResultType CommandType ConnectionStatus DayOfWeek
 InvoiceReconciliationRecord PriceComponent PriceLimit
 ReservationRestrictionType ReserveNow Session SessionStatus SetChargingProfile
 SignedData SignedValue StartSession StopSession Tariff TariffDimensionType
-TariffElement TariffRestrictions TariffType TaxIncluded Token UnlockConnector
+TariffElement TariffRestrictions TariffType TaxIncluded UnlockConnector
 `
 
 // specLength matches the length of a spec type, for example "(36)".

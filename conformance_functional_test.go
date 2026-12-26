@@ -16,7 +16,7 @@ import (
 // the change that adds its type.
 const missingTypes = `
 ActiveChargingProfile ActiveChargingProfileResult CDR CancelReservation
-CdrLocation ChargingProfile ChargingProfilePeriod ChargingProfileResponse
+ChargingProfile ChargingProfilePeriod ChargingProfileResponse
 ChargingProfileResponseType ChargingProfileResult ChargingProfileResultType
 ChargingRateUnit ClearProfileResult ClientInfo CommandResponse
 CommandResponseType CommandResult CommandResultType CommandType

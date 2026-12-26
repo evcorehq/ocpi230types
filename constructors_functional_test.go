@@ -4,6 +4,7 @@ package ocpi230types_test
 
 import (
 	"reflect"
+	"slices"
 
 	"github.com/evcorehq/ocpi230types"
 )
@@ -21,45 +22,56 @@ const onlyInput = 0
 // returns.
 type constructors map[reflect.Type]reflect.Value
 
-// allConstructors returns every constructor of the package. Add each new
-// type here.
+// allConstructors returns every constructor of the package.
 func allConstructors() constructors {
 	byType := make(constructors)
 
-	for _, constructor := range []any{
-		ocpi230types.NewAdditionalGeoLocation,
-		ocpi230types.NewBusinessDetails,
+	for _, constructor := range slices.Concat(
+		typeConstructors(), enumConstructors(), classConstructors(),
+	) {
+		value := reflect.ValueOf(constructor)
+		byType[value.Type().Out(resultValue)] = value
+	}
+
+	return byType
+}
+
+// typeConstructors returns the constructors of the types that hold one value.
+// Add each new type to one of these three lists.
+func typeConstructors() []any {
+	return []any{
+		ocpi230types.NewCiString,
 		ocpi230types.NewCiString2,
 		ocpi230types.NewCiString3,
 		ocpi230types.NewCiString4,
 		ocpi230types.NewCiString5,
+		ocpi230types.NewCiString25,
 		ocpi230types.NewCiString36,
-		ocpi230types.NewCiString,
+		ocpi230types.NewCiString48,
 		ocpi230types.NewDateTime,
-		ocpi230types.NewDisplayText,
-		ocpi230types.NewEVSEParking,
-		ocpi230types.NewEnergyMix,
-		ocpi230types.NewEnergySource,
-		ocpi230types.NewEnvironmentalImpact,
-		ocpi230types.NewExceptionalPeriod,
-		ocpi230types.NewGeoLocation,
-		ocpi230types.NewHours,
-		ocpi230types.NewImage,
 		ocpi230types.NewNumber,
-		ocpi230types.NewPrice,
-		ocpi230types.NewPublishTokenType,
-		ocpi230types.NewRegularHours,
-		ocpi230types.NewStatusSchedule,
+		ocpi230types.NewString,
 		ocpi230types.NewString2,
+		ocpi230types.NewString3,
+		ocpi230types.NewString4,
 		ocpi230types.NewString5,
 		ocpi230types.NewString10,
 		ocpi230types.NewString11,
+		ocpi230types.NewString12,
+		ocpi230types.NewString16,
+		ocpi230types.NewString45,
+		ocpi230types.NewString50,
 		ocpi230types.NewString64,
 		ocpi230types.NewString100,
+		ocpi230types.NewString255,
 		ocpi230types.NewString512,
-		ocpi230types.NewString,
-		ocpi230types.NewTaxAmount,
 		ocpi230types.NewURL,
+	}
+}
+
+// enumConstructors returns the constructors of the enums.
+func enumConstructors() []any {
+	return []any{
 		ocpi230types.ParseCapability,
 		ocpi230types.ParseConnectorCapability,
 		ocpi230types.ParseConnectorFormat,
@@ -77,12 +89,29 @@ func allConstructors() constructors {
 		ocpi230types.ParseStatus,
 		ocpi230types.ParseTokenType,
 		ocpi230types.ParseVehicleType,
-	} {
-		value := reflect.ValueOf(constructor)
-		byType[value.Type().Out(resultValue)] = value
 	}
+}
 
-	return byType
+// classConstructors returns the constructors of the classes.
+func classConstructors() []any {
+	return []any{
+		ocpi230types.NewAdditionalGeoLocation,
+		ocpi230types.NewBusinessDetails,
+		ocpi230types.NewDisplayText,
+		ocpi230types.NewEVSEParking,
+		ocpi230types.NewEnergyMix,
+		ocpi230types.NewEnergySource,
+		ocpi230types.NewEnvironmentalImpact,
+		ocpi230types.NewExceptionalPeriod,
+		ocpi230types.NewGeoLocation,
+		ocpi230types.NewHours,
+		ocpi230types.NewImage,
+		ocpi230types.NewPrice,
+		ocpi230types.NewPublishTokenType,
+		ocpi230types.NewRegularHours,
+		ocpi230types.NewStatusSchedule,
+		ocpi230types.NewTaxAmount,
+	}
 }
 
 // classes returns the class types by name: those whose constructor takes a

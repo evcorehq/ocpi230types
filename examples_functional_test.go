@@ -37,6 +37,8 @@ func (c constructors) read(
 		return c.readList(want, input)
 	case reflect.Int:
 		return readInt(input)
+	case reflect.Bool:
+		return readBool(input)
 	default:
 		return c.readWithConstructor(want, input)
 	}
@@ -93,6 +95,16 @@ func readInt(input any) (reflect.Value, error) {
 	}
 
 	return reflect.ValueOf(int(value)), nil
+}
+
+// readBool reads a JSON boolean.
+func readBool(input any) (reflect.Value, error) {
+	value, isBool := input.(bool)
+	if !isBool {
+		return reflect.Value{}, errKind
+	}
+
+	return reflect.ValueOf(value), nil
 }
 
 // readWithConstructor calls the constructor of the type want. A class takes a
@@ -249,6 +261,8 @@ func TestExamples_AreAccepted(t *testing.T) {
 		roles   = "roles business_details"
 		price   = "Price"
 		cost    = "total_cost"
+		hours   = "Hours"
+		opening = "opening_times"
 	)
 
 	all := allConstructors()
@@ -260,6 +274,11 @@ func TestExamples_AreAccepted(t *testing.T) {
 		{"credentials_example3", details, roles},
 		{"credentials_example4", details, roles},
 		{"location_example", details, "operator"},
+		{"location_example_parking_garage_opening_hours", hours, opening},
+		{"location_hours_247_open_exception_closing", hours, ""},
+		{"location_hours_opening_hours_with_exceptional_closing", hours, ""},
+		{"location_hours_opening_hours_with_exceptional_opening", hours, ""},
+		{"location_regularhours_example", hours, opening},
 		{"session_example_1_simple_start", price, cost},
 		{"session_example_2_short_finished", price, cost},
 		{"session_patch_example_charging_period", price, cost},

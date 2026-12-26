@@ -23,13 +23,12 @@ ChargingProfileResponse ChargingProfileResponseType ChargingProfileResult
 ChargingProfileResultType ChargingRateUnit ClearProfileResult ClientInfo
 CommandResponse CommandResponseType CommandResult CommandResultType
 CommandType ConnectionStatus Connector DayOfWeek EVSE EnergyContract EnergyMix
-EnergySource EnvironmentalImpact ExceptionalPeriod Hours
-InvoiceReconciliationRecord Location LocationReferences Parking PriceComponent
-PriceLimit ProfileType PublishTokenType RegularHours
-ReservationRestrictionType ReserveNow Session SessionStatus SetChargingProfile
-SignedData SignedValue StartSession StatusSchedule StopSession Tariff
-TariffDimensionType TariffElement TariffRestrictions TariffType TaxIncluded
-Token UnlockConnector WhitelistType
+EnergySource EnvironmentalImpact InvoiceReconciliationRecord Location
+LocationReferences Parking PriceComponent PriceLimit ProfileType
+PublishTokenType ReservationRestrictionType ReserveNow Session SessionStatus
+SetChargingProfile SignedData SignedValue StartSession StatusSchedule
+StopSession Tariff TariffDimensionType TariffElement TariffRestrictions
+TariffType TaxIncluded Token UnlockConnector WhitelistType
 `
 
 // specLength matches the length of a spec type, for example "(36)".

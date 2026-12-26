@@ -8,24 +8,25 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-12-26
+
+The Locations module: `Location`, `EVSE`, `Connector`, `Parking` and
+everything that they use.
+
 ### Features
 
-- Add the enums `ConnectorCapability`, `ConnectorFormat`, `ConnectorType` and
-  `PowerType`.
-- Add the enums `Capability`, `EVSEPosition`, `Facility` and `Status`.
-- Add the types `String5`, `String10`, `String11` and `CiString36`.
-- Add the types `String3`, `String4`, `String12`, `String16`, `String45`,
-  `String50`, `String255`, `CiString25` and `CiString48`.
-- Add the classes `AdditionalGeoLocation`, `EVSEParking` and
-  `GeoLocation`.
-- Add the classes `ExceptionalPeriod`, `Hours` and `RegularHours`.
-- Add the classes `EnergyMix`, `EnergySource`, `EnvironmentalImpact` and
-  `StatusSchedule`.
-- Add the class `PublishTokenType`.
 - Add the classes `Connector`, `EVSE`, `Location` and `Parking`.
-- Add the enums `EnergySourceCategory`, `EnvironmentalImpactCategory`,
-  `ParkingDirection`, `ParkingRestriction`, `ParkingType`, `VehicleType` and
-  `TokenType`.
+- Add the classes `AdditionalGeoLocation`, `EVSEParking`, `EnergyMix`,
+  `EnergySource`, `EnvironmentalImpact`, `ExceptionalPeriod`, `GeoLocation`,
+  `Hours`, `PublishTokenType`, `RegularHours` and `StatusSchedule`.
+- Add the enums `Capability`, `ConnectorCapability`, `ConnectorFormat`,
+  `ConnectorType`, `EVSEPosition`, `EnergySourceCategory`,
+  `EnvironmentalImpactCategory`, `Facility`, `ParkingDirection`,
+  `ParkingRestriction`, `ParkingType`, `PowerType`, `Status`, `TokenType` and
+  `VehicleType`.
+- Add the types `String3`, `String4`, `String5`, `String10`, `String11`,
+  `String12`, `String16`, `String45`, `String50` and `String255`.
+- Add the types `CiString25`, `CiString36` and `CiString48`.
 
 ## [v0.1.0] - 2026-12-26
 
@@ -58,5 +59,6 @@ object needs.
 - Add unchanged copies of the spec chapters and examples in `testdata/spec`,
   and a test that reads every class and enum from them.
 
-[Unreleased]: https://github.com/evcorehq/ocpi230types/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpi230types/compare/v0.2.0...HEAD
+[v0.2.0]: https://github.com/evcorehq/ocpi230types/releases/tag/v0.2.0
 [v0.1.0]: https://github.com/evcorehq/ocpi230types/releases/tag/v0.1.0

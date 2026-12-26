@@ -21,6 +21,7 @@ var (
 	errMissing = errors.New("missing required field")
 	errUnknown = errors.New("unknown field")
 	errKind    = errors.New("wrong kind of JSON value")
+	errChanged = errors.New("the accessor returns another value")
 )
 
 // read builds a value of the type want from a decoded JSON value, with the
@@ -152,7 +153,28 @@ func (c constructors) readWithConstructor(
 		return reflect.Value{}, err
 	}
 
-	return results[resultValue], nil
+	return results[resultValue], checkAccessors(results[resultValue], argument)
+}
+
+// checkAccessors returns an error if an accessor of a class does not return
+// the value that its constructor got in fields. Any other type has no fields
+// to compare.
+func checkAccessors(class, fields reflect.Value) error {
+	if fields.Kind() != reflect.Struct {
+		return nil
+	}
+
+	for field, want := range fields.Fields() {
+		got := class.MethodByName(field.Name).Call(nil)[resultValue]
+
+		bothEmpty := want.Kind() == reflect.Slice &&
+			want.Len()+got.Len() == noLength
+		if !bothEmpty && !reflect.DeepEqual(got.Interface(), want.Interface()) {
+			return fmt.Errorf("%s: %w", field.Name, errChanged)
+		}
+	}
+
+	return nil
 }
 
 // readFields reads a JSON object into the struct of fields want.
@@ -276,6 +298,7 @@ func TestExamples_AreAccepted(t *testing.T) {
 		{"credentials_example3", details, roles},
 		{"credentials_example4", details, roles},
 		{"location_example", details, "operator"},
+		{"location_example", "Connector", "evses connectors"},
 		{"location_energymix_example_complete", energy, mix},
 		{"location_energymix_example_energy_provider", energy, mix},
 		{"location_energymix_example_simple", energy, mix},

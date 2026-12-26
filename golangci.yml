@@ -54,11 +54,11 @@ linters:
             - strings.Builder.WriteString
         # Go names use the spelling of the OCPI types libraries: PartyId,
         # EvseUid, Url. The first argument is the list of initialisms
-        # that var-naming does not check, so "Id", "Uid", "Url" and
-        # "Rpc" stay allowed. All other initialisms are still checked.
+        # that var-naming does not check, so "Id", "Ids", "Uid", "Url"
+        # and "Rpc" stay allowed. All other initialisms are still checked.
         - name: var-naming
           arguments:
-            - [ID, UID, URL, RPC] # allowlist - empty means use defaults
+            - [ID, IDS, UID, URL, RPC] # allowlist - empty means use defaults
             - [] # denylist - empty means use defaults
             - - skipPackageNameChecks: true
     wrapcheck:

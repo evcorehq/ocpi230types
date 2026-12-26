@@ -1,6 +1,10 @@
 package ocpi230types
 
-import "regexp"
+import (
+	"errors"
+	"regexp"
+	"strconv"
+)
 
 // textRule names the rule that a text follows: the spec name of its type, the
 // rule and the section that states it.
@@ -42,6 +46,23 @@ func checkOptionalEnum[T ~string](
 	}
 
 	return checkEnum(field, *value, parse)
+}
+
+// checkEnums does the same for each item of a list.
+func checkEnums[T ~string](
+	field string, values []T, parse func(input string) (T, error),
+) error {
+	errs := make([]error, len(values))
+	for i, value := range values {
+		errs[i] = checkEnum(itemOf(field, i), value, parse)
+	}
+
+	return errors.Join(errs...)
+}
+
+// itemOf returns the path of an item of a list, for example "evses[0]".
+func itemOf(field string, index int) string {
+	return field + "[" + strconv.Itoa(index) + "]"
 }
 
 // checkPercentage returns an error for the field if value is not between 0 and

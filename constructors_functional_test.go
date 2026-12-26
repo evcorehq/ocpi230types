@@ -97,6 +97,7 @@ func classConstructors() []any {
 	return []any{
 		ocpi230types.NewAdditionalGeoLocation,
 		ocpi230types.NewBusinessDetails,
+		ocpi230types.NewConnector,
 		ocpi230types.NewDisplayText,
 		ocpi230types.NewEVSEParking,
 		ocpi230types.NewEnergyMix,

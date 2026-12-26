@@ -40,6 +40,9 @@ func checkString(t *testing.T, value fmt.Stringer, want string) {
 // mismatch is the message for a value that differs from the wanted one.
 const mismatch = "got %v, want %v"
 
+// first is the index of the first item of a list.
+const first = 0
+
 // empty marks the path of a value that is empty in checkErrors.
 const empty = "!"
 

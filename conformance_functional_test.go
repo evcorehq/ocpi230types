@@ -16,12 +16,11 @@ import (
 // the change that adds its type.
 const missingTypes = `
 ActiveChargingProfile ActiveChargingProfileResult CDR CancelReservation
-CdrDimension CdrLocation CdrToken ChargingPeriod ChargingPreferences
-ChargingProfile ChargingProfilePeriod ChargingProfileResponse
-ChargingProfileResponseType ChargingProfileResult ChargingProfileResultType
-ChargingRateUnit ClearProfileResult ClientInfo CommandResponse
-CommandResponseType CommandResult CommandResultType CommandType
-ConnectionStatus InvoiceReconciliationRecord ReserveNow Session
+CdrLocation ChargingPreferences ChargingProfile ChargingProfilePeriod
+ChargingProfileResponse ChargingProfileResponseType ChargingProfileResult
+ChargingProfileResultType ChargingRateUnit ClearProfileResult ClientInfo
+CommandResponse CommandResponseType CommandResult CommandResultType
+CommandType ConnectionStatus InvoiceReconciliationRecord ReserveNow Session
 SetChargingProfile SignedData SignedValue StartSession StopSession
 UnlockConnector
 `

@@ -15,17 +15,17 @@ import (
 // does not have yet. The list only gets shorter: remove a name together with
 // the change that adds its type.
 const missingTypes = `
-ActiveChargingProfile ActiveChargingProfileResult AdditionalGeoLocation
-AllowedType AuthMethod AuthorizationInfo CDR CancelReservation CdrDimension
-CdrDimensionType CdrLocation CdrToken ChargingPeriod ChargingPreferences
+ActiveChargingProfile ActiveChargingProfileResult AllowedType AuthMethod
+AuthorizationInfo CDR CancelReservation CdrDimension CdrDimensionType
+CdrLocation CdrToken ChargingPeriod ChargingPreferences
 ChargingPreferencesResponse ChargingProfile ChargingProfilePeriod
 ChargingProfileResponse ChargingProfileResponseType ChargingProfileResult
 ChargingProfileResultType ChargingRateUnit ClearProfileResult ClientInfo
 CommandResponse CommandResponseType CommandResult CommandResultType
-CommandType ConnectionStatus Connector DayOfWeek EVSE EVSEParking
-EnergyContract EnergyMix EnergySource EnvironmentalImpact ExceptionalPeriod
-GeoLocation Hours InvoiceReconciliationRecord Location LocationReferences
-Parking PriceComponent PriceLimit ProfileType PublishTokenType RegularHours
+CommandType ConnectionStatus Connector DayOfWeek EVSE EnergyContract EnergyMix
+EnergySource EnvironmentalImpact ExceptionalPeriod Hours
+InvoiceReconciliationRecord Location LocationReferences Parking PriceComponent
+PriceLimit ProfileType PublishTokenType RegularHours
 ReservationRestrictionType ReserveNow Session SessionStatus SetChargingProfile
 SignedData SignedValue StartSession StatusSchedule StopSession Tariff
 TariffDimensionType TariffElement TariffRestrictions TariffType TaxIncluded

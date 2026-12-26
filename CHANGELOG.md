@@ -13,6 +13,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the enums `ConnectorCapability`, `ConnectorFormat`, `ConnectorType` and
   `PowerType`.
 - Add the enums `Capability`, `EVSEPosition`, `Facility` and `Status`.
+- Add the types `String5`, `String10`, `String11` and `CiString36`.
 - Add the enums `EnergySourceCategory`, `EnvironmentalImpactCategory`,
   `ParkingDirection`, `ParkingRestriction`, `ParkingType`, `VehicleType` and
   `TokenType`.

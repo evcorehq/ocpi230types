@@ -73,7 +73,10 @@ func typeConstructors() []any {
 func enumConstructors() []any {
 	return []any{
 		ocpi230types.ParseAllowedType,
+		ocpi230types.ParseAuthMethod,
 		ocpi230types.ParseCapability,
+		ocpi230types.ParseCdrDimensionType,
+		ocpi230types.ParseChargingPreferencesResponse,
 		ocpi230types.ParseConnectorCapability,
 		ocpi230types.ParseConnectorFormat,
 		ocpi230types.ParseConnectorType,
@@ -90,6 +93,7 @@ func enumConstructors() []any {
 		ocpi230types.ParseProfileType,
 		ocpi230types.ParseReservationRestrictionType,
 		ocpi230types.ParseRole,
+		ocpi230types.ParseSessionStatus,
 		ocpi230types.ParseStatus,
 		ocpi230types.ParseTariffDimensionType,
 		ocpi230types.ParseTariffType,

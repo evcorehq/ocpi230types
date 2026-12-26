@@ -22,8 +22,8 @@ ChargingProfilePeriod ChargingProfileResponse ChargingProfileResponseType
 ChargingProfileResult ChargingProfileResultType ChargingRateUnit
 ClearProfileResult ClientInfo CommandResponse CommandResponseType
 CommandResult CommandResultType CommandType ConnectionStatus
-InvoiceReconciliationRecord PriceLimit ReserveNow Session SessionStatus
-SetChargingProfile SignedData SignedValue StartSession StopSession Tariff
+InvoiceReconciliationRecord ReserveNow Session SessionStatus
+SetChargingProfile SignedData SignedValue StartSession StopSession
 UnlockConnector
 `
 

@@ -56,10 +56,8 @@ type Image struct {
 //   - Category is not text that [ParseImageCategory] accepts.
 //   - Width or Height is negative.
 func NewImage(fields ImageFields) (Image, error) {
-	_, categoryErr := ParseImageCategory(fields.Category.String())
-
 	err := errors.Join(
-		inField("category", categoryErr),
+		checkEnum("category", fields.Category, ParseImageCategory),
 		checkSize("width", fields.Width),
 		checkSize("height", fields.Height),
 	)

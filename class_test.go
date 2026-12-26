@@ -3,7 +3,9 @@
 package ocpi230types_test
 
 import (
+	"errors"
 	"fmt"
+	"slices"
 	"testing"
 
 	"github.com/evcorehq/ocpi230types"
@@ -35,6 +37,32 @@ func checkString(t *testing.T, value fmt.Stringer, want string) {
 	}
 }
 
+// mismatch is the message for a value that differs from the wanted one.
+const mismatch = "got %v, want %v"
+
+// empty marks the path of a value that is empty in checkErrors.
+const empty = "!"
+
+// checkErrors checks that err holds one error for each path in want, in the
+// same order. A path ends in empty if the error wraps ErrEmptyValue.
+func checkErrors(t *testing.T, err error, want ...string) {
+	t.Helper()
+
+	found := ocpi230types.ValidationErrors(err)
+	got := make([]string, len(found))
+
+	for i, failure := range found {
+		got[i] = failure.Field
+		if errors.Is(failure, ocpi230types.ErrEmptyValue) {
+			got[i] += empty
+		}
+	}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("got errors %q, want %q: %v", got, want, err)
+	}
+}
+
 func TestDisplayText(t *testing.T) {
 	t.Parallel()
 
@@ -45,7 +73,7 @@ func TestDisplayText(t *testing.T) {
 
 	text := create(t, ocpi230types.NewDisplayText, fields)
 	if text.Language() != fields.Language || text.Text() != fields.Text {
-		t.Errorf("got %v, want %v", text, fields)
+		t.Errorf(mismatch, text, fields)
 	}
 
 	checkString(t, text, "DisplayText{language: en, text: Free parking}")
@@ -66,7 +94,7 @@ func TestTaxAmount(t *testing.T) {
 
 	if tax.Name() != fields.Name || *tax.AccountNumber() != account ||
 		*tax.Percentage() != percentage || tax.Amount() != fields.Amount {
-		t.Errorf("got %v, want %v", tax, fields)
+		t.Errorf(mismatch, tax, fields)
 	}
 
 	const want = "TaxAmount{name: VAT, account_number: NL0001, " +

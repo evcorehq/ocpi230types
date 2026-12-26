@@ -27,6 +27,7 @@ func allConstructors() constructors {
 	byType := make(constructors)
 
 	for _, constructor := range []any{
+		ocpi230types.NewAdditionalGeoLocation,
 		ocpi230types.NewBusinessDetails,
 		ocpi230types.NewCiString2,
 		ocpi230types.NewCiString3,
@@ -36,6 +37,8 @@ func allConstructors() constructors {
 		ocpi230types.NewCiString,
 		ocpi230types.NewDateTime,
 		ocpi230types.NewDisplayText,
+		ocpi230types.NewEVSEParking,
+		ocpi230types.NewGeoLocation,
 		ocpi230types.NewImage,
 		ocpi230types.NewNumber,
 		ocpi230types.NewPrice,

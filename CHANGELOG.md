@@ -14,6 +14,8 @@ with the section names of Conventional Changelog. The project follows
   `PowerType`.
 - Add the enums `Capability`, `EVSEPosition`, `Facility` and `Status`.
 - Add the types `String5`, `String10`, `String11` and `CiString36`.
+- Add the types `String3`, `String4`, `String12`, `String16`, `String45`,
+  `String50`, `String255`, `CiString25` and `CiString48`.
 - Add the classes `AdditionalGeoLocation`, `EVSEParking` and
   `GeoLocation`.
 - Add the classes `ExceptionalPeriod`, `Hours` and `RegularHours`.

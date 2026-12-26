@@ -146,6 +146,7 @@ The constructor of each class checks these. The spec states every one.
 | `CDR` | At least one item in `charging_periods`; a credit CDR needs `credit_reference_id`; any other CDR has an `id` of at most 36 characters; no dimension that the spec marks "Session Only" |
 | `ChargingPeriod`, `SignedData` | At least one item in `dimensions` and in `signed_values` |
 | `CdrDimension` | `STATE_OF_CHARGE` 0 to 100 |
+| `StartSession` | `connector_id` needs `evse_uid` |
 | `ChargingProfile`, `ChargingProfilePeriod` | At most one decimal in `min_charging_rate` and `limit` |
 
 ### Errors

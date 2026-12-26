@@ -28,6 +28,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the class `CDR`.
 - Add the enums `CommandResponseType`, `CommandResultType` and `CommandType`.
 - Add the classes `CommandResponse` and `CommandResult`.
+- Add the classes `ReserveNow` and `StartSession`.
 
 ## [v0.2.0] - 2026-12-26
 

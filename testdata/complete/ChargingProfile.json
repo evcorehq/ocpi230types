@@ -1,0 +1,12 @@
+{
+  "start_date_time": "2024-05-01T10:00:00Z",
+  "duration": 3600,
+  "charging_rate_unit": "A",
+  "min_charging_rate": 8.1,
+  "charging_profile_period": [
+    {
+      "start_period": 0,
+      "limit": 16.0
+    }
+  ]
+}

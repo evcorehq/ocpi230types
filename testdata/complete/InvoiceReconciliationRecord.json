@@ -1,0 +1,11 @@
+{
+  "country_code": "NL",
+  "party_id": "EXA",
+  "id": "IRR1",
+  "invoice_id": "INV-2024-05",
+  "cdrs": [
+    "CDR1",
+    "CDR2"
+  ],
+  "last_updated": "2024-05-01T10:00:00Z"
+}

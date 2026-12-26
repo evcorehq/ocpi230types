@@ -37,6 +37,9 @@ with the section names of Conventional Changelog. The project follows
   `ClearProfileResult`.
 - Add the classes `ActiveChargingProfile`, `ActiveChargingProfileResult` and
   `SetChargingProfile`.
+- Add the enum `ConnectionStatus`, and the classes `ClientInfo` and
+  `InvoiceReconciliationRecord`.
+- Add the type `CiString255`.
 
 ## [v0.2.0] - 2026-12-26
 

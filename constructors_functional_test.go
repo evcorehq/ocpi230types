@@ -46,6 +46,7 @@ func typeConstructors() []any {
 		ocpi230types.NewCiString4,
 		ocpi230types.NewCiString5,
 		ocpi230types.NewCiString25,
+		ocpi230types.NewCiString32,
 		ocpi230types.NewCiString36,
 		ocpi230types.NewCiString48,
 		ocpi230types.NewDateTime,
@@ -65,6 +66,7 @@ func typeConstructors() []any {
 		ocpi230types.NewString100,
 		ocpi230types.NewString255,
 		ocpi230types.NewString512,
+		ocpi230types.NewString5000,
 		ocpi230types.NewURL,
 	}
 }
@@ -135,6 +137,8 @@ func classConstructors() []any {
 		ocpi230types.NewPublishTokenType,
 		ocpi230types.NewRegularHours,
 		ocpi230types.NewSession,
+		ocpi230types.NewSignedData,
+		ocpi230types.NewSignedValue,
 		ocpi230types.NewStatusSchedule,
 		ocpi230types.NewTariff,
 		ocpi230types.NewTariffElement,

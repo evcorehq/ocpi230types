@@ -411,7 +411,8 @@ func TestCompleteObjects_AreAccepted(t *testing.T) {
 
 	for _, name := range []string{
 		"AuthorizationInfo", "ChargingPreferences", "EnergyContract",
-		"Location", "LocationReferences", "Parking", "Session", "Tariff",
+		"Location", "LocationReferences", "Parking", "Session",
+		"SignedData", "Tariff",
 		"TariffRestrictions",
 	} {
 		path := filepath.Join("testdata", "complete", name+".json")

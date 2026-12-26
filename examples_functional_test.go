@@ -289,6 +289,7 @@ func TestExamples_AreAccepted(t *testing.T) {
 		opening = "opening_times"
 
 		location = "Location"
+		token    = "Token"
 	)
 
 	all := allConstructors()
@@ -319,6 +320,9 @@ func TestExamples_AreAccepted(t *testing.T) {
 		{"session_example_2_short_finished", price, cost},
 		{"session_patch_example_charging_period", price, cost},
 		{"session_patch_example_total_cost", price, cost},
+		{"token_example_1_app_user", token, ""},
+		{"token_example_2_full_rfid", token, ""},
+		{"token_put_example", token, ""},
 		{"type_displaytext_example", "DisplayText", ""},
 	} {
 		path := filepath.Join(specFolder, "examples", example.file+".json")
@@ -362,7 +366,8 @@ func TestCompleteObjects_AreAccepted(t *testing.T) {
 	all := allConstructors()
 
 	for _, name := range []string{
-		"EnergyContract", "Location", "LocationReferences", "Parking",
+		"AuthorizationInfo", "EnergyContract", "Location",
+		"LocationReferences", "Parking",
 	} {
 		path := filepath.Join("testdata", "complete", name+".json")
 

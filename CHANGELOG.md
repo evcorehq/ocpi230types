@@ -12,6 +12,7 @@ with the section names of Conventional Changelog. The project follows
 
 - Add the enums `AllowedType`, `ProfileType` and `WhitelistType`.
 - Add the classes `EnergyContract` and `LocationReferences`.
+- Add the classes `AuthorizationInfo` and `Token`.
 
 ## [v0.2.0] - 2026-12-26
 

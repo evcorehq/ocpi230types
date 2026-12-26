@@ -229,7 +229,7 @@ split by class.
 
 ### Release v0.3.0: the other modules
 
-- [ ] **12. Tokens**, with `ProfileType` from Sessions.
+- [x] **12. Tokens**, with `ProfileType` from Sessions.
 - [ ] **13. Tariffs.** Run all the Tariff examples.
 - [ ] **14. Sessions**, with the classes it shares with CDRs: `CdrToken`,
   `ChargingPeriod`, `CdrDimension` and `AuthMethod`.

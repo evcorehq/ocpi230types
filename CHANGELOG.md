@@ -22,6 +22,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the classes `EnergyMix`, `EnergySource`, `EnvironmentalImpact` and
   `StatusSchedule`.
 - Add the class `PublishTokenType`.
+- Add the class `Connector`.
 - Add the enums `EnergySourceCategory`, `EnvironmentalImpactCategory`,
   `ParkingDirection`, `ParkingRestriction`, `ParkingType`, `VehicleType` and
   `TokenType`.

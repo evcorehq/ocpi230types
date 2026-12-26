@@ -287,6 +287,8 @@ func TestExamples_AreAccepted(t *testing.T) {
 		mix     = "energy_mix"
 		hours   = "Hours"
 		opening = "opening_times"
+
+		location = "Location"
 	)
 
 	all := allConstructors()
@@ -297,12 +299,18 @@ func TestExamples_AreAccepted(t *testing.T) {
 		{"credentials_example2", details, roles},
 		{"credentials_example3", details, roles},
 		{"credentials_example4", details, roles},
-		{"location_example", details, "operator"},
-		{"location_example", "EVSE", "evses"},
+		{"location_example", location, ""},
+		{"location_example_uc2_destination_charger", location, ""},
+		{
+			"location_example_uc3_destination_charger_not_published",
+			location, "",
+		},
+		{"location_example_uc4_limited_visibility", location, ""},
+		{"location_example_uc5_home_charge_point", location, ""},
 		{"location_energymix_example_complete", energy, mix},
 		{"location_energymix_example_energy_provider", energy, mix},
 		{"location_energymix_example_simple", energy, mix},
-		{"location_example_parking_garage_opening_hours", hours, opening},
+		{"location_example_parking_garage_opening_hours", location, ""},
 		{"location_hours_247_open_exception_closing", hours, ""},
 		{"location_hours_opening_hours_with_exceptional_closing", hours, ""},
 		{"location_hours_opening_hours_with_exceptional_opening", hours, ""},
@@ -327,6 +335,25 @@ func TestExamples_AreAccepted(t *testing.T) {
 	}
 }
 
+// The spec has an example of an EVSE that breaks its own rules: the Connector
+// has no power_type, and floor is not a field of an EVSE.
+func TestExamples_BadEVSEIsRefused(t *testing.T) {
+	t.Parallel()
+
+	const file = "location_put_example_add_evse.json"
+
+	text, err := os.ReadFile(filepath.Join(specFolder, "examples", file))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	err = allConstructors().readJSON("EVSE", text, "")
+	if !errors.Is(err, errMissing) && !errors.Is(err, errUnknown) &&
+		!errors.Is(err, errKind) {
+		t.Errorf("got %v, want an error of the reader", err)
+	}
+}
+
 // Every constructor accepts an object with every field of its class, and each
 // accessor returns its field. The spec has no such example for these classes.
 func TestCompleteObjects_AreAccepted(t *testing.T) {
@@ -334,7 +361,7 @@ func TestCompleteObjects_AreAccepted(t *testing.T) {
 
 	all := allConstructors()
 
-	for _, name := range []string{"Parking"} {
+	for _, name := range []string{"Location", "Parking"} {
 		path := filepath.Join("testdata", "complete", name+".json")
 
 		text, err := os.ReadFile(path) //nolint:gosec // A file of testdata.

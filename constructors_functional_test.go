@@ -114,6 +114,7 @@ func classConstructors() []any {
 		ocpi230types.NewAdditionalGeoLocation,
 		ocpi230types.NewAuthorizationInfo,
 		ocpi230types.NewBusinessDetails,
+		ocpi230types.NewCDR,
 		ocpi230types.NewCdrDimension,
 		ocpi230types.NewCdrLocation,
 		ocpi230types.NewCdrToken,

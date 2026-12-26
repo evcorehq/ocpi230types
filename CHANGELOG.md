@@ -25,6 +25,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the types `String5000` and `CiString32`.
 - Add the classes `SignedData` and `SignedValue`.
 - Add the types `String20` and `CiString39`, and the class `CdrLocation`.
+- Add the class `CDR`.
 
 ## [v0.2.0] - 2026-12-26
 

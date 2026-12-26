@@ -117,6 +117,8 @@ func enumConstructors() []any {
 // classConstructors returns the constructors of the classes.
 func classConstructors() []any {
 	return []any{
+		ocpi230types.NewActiveChargingProfile,
+		ocpi230types.NewActiveChargingProfileResult,
 		ocpi230types.NewAdditionalGeoLocation,
 		ocpi230types.NewAuthorizationInfo,
 		ocpi230types.NewBusinessDetails,
@@ -156,6 +158,7 @@ func classConstructors() []any {
 		ocpi230types.NewRegularHours,
 		ocpi230types.NewReserveNow,
 		ocpi230types.NewSession,
+		ocpi230types.NewSetChargingProfile,
 		ocpi230types.NewSignedData,
 		ocpi230types.NewSignedValue,
 		ocpi230types.NewStartSession,

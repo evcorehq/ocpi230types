@@ -224,7 +224,7 @@ split by class.
 - [x] **9. Enums of Locations**, 14 left, and `TokenType`.
 - [x] **10. Small classes:** positions, hours, energy mix, status schedule,
   `EVSEParking` and `PublishTokenType`.
-- [ ] **11. `Connector`, `EVSE`, `Parking` and `Location`.** Run every Location
+- [x] **11. `Connector`, `EVSE`, `Parking` and `Location`.** Run every Location
   example.
 
 ### Release v0.3.0: the other modules

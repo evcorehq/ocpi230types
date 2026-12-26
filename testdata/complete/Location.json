@@ -1,0 +1,145 @@
+{
+  "country_code": "BE",
+  "party_id": "BEC",
+  "id": "LOC1",
+  "publish": false,
+  "publish_allowed_to": [
+    {
+      "uid": "12345678905880",
+      "type": "RFID"
+    }
+  ],
+  "name": "Gent Zuid",
+  "address": "F.Rooseveltlaan 3A",
+  "city": "Gent",
+  "postal_code": "9000",
+  "state": "Oost-Vlaanderen",
+  "country": "BEL",
+  "coordinates": {
+    "latitude": "51.047599",
+    "longitude": "3.729944"
+  },
+  "related_locations": [
+    {
+      "latitude": "51.047599",
+      "longitude": "3.729944",
+      "name": {
+        "language": "en",
+        "text": "Entrance"
+      }
+    }
+  ],
+  "parking_type": "PARKING_GARAGE",
+  "evses": [
+    {
+      "uid": "3256",
+      "evse_id": "BE*BEC*E041503001",
+      "status": "AVAILABLE",
+      "status_schedule": [
+        {
+          "period_begin": "2024-05-01T10:00:00Z",
+          "status": "INOPERATIVE"
+        }
+      ],
+      "capabilities": [
+        "RESERVABLE"
+      ],
+      "connectors": [
+        {
+          "id": "1",
+          "standard": "IEC_62196_T2_COMBO",
+          "format": "CABLE",
+          "power_type": "DC",
+          "max_voltage": 920,
+          "max_amperage": 400,
+          "max_electric_power": 150000,
+          "tariff_ids": [
+            "11"
+          ],
+          "terms_and_conditions": "https://example.com/terms",
+          "capabilities": [
+            "ISO_15118_2_PLUG_AND_CHARGE"
+          ],
+          "last_updated": "2024-05-01T10:00:00Z"
+        }
+      ],
+      "floor_level": "-1",
+      "coordinates": {
+        "latitude": "51.047599",
+        "longitude": "3.729944"
+      },
+      "physical_reference": "1",
+      "directions": [
+        {
+          "language": "en",
+          "text": "Behind the lift"
+        }
+      ],
+      "parking_restrictions": [
+        "CUSTOMERS"
+      ],
+      "parking": [
+        {
+          "parking_id": "P1",
+          "evse_position": "LEFT"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://example.com/p1.png",
+          "category": "LOCATION",
+          "type": "png"
+        }
+      ],
+      "accepted_service_providers": [
+        "Example eMSP"
+      ],
+      "last_updated": "2024-05-01T10:00:00Z"
+    }
+  ],
+  "parking_places": [
+    {
+      "id": "P1",
+      "vehicle_types": [
+        "PERSONAL_VEHICLE"
+      ],
+      "restricted_to_type": false,
+      "reservation_required": false
+    }
+  ],
+  "directions": [
+    {
+      "language": "en",
+      "text": "Take the second exit"
+    }
+  ],
+  "operator": {
+    "name": "BeCharged"
+  },
+  "suboperator": {
+    "name": "Suboperator"
+  },
+  "owner": {
+    "name": "Owner"
+  },
+  "facilities": [
+    "RESTAURANT"
+  ],
+  "time_zone": "Europe/Brussels",
+  "opening_times": {
+    "twentyfourseven": true
+  },
+  "charging_when_closed": true,
+  "images": [
+    {
+      "url": "https://example.com/p1.png",
+      "category": "LOCATION",
+      "type": "png"
+    }
+  ],
+  "energy_mix": {
+    "is_green_energy": true
+  },
+  "help_phone": "+3212345678",
+  "last_updated": "2024-05-01T10:00:00Z"
+}

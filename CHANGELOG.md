@@ -8,7 +8,7 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
-## [v0.1.0] - 2026-12-25
+## [v0.1.0] - 2026-12-26
 
 The first release: the Types chapter, and the classes that the Credentials
 object needs.

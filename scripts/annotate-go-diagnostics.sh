@@ -5,9 +5,11 @@ level="${1:-error}"
 
 encode() {
   local value="$1"
-  value="${value//'%'/'%25'}"
-  value="${value//$'\n'/'%0A'}"
-  value="${value//$'\r'/'%0D'}"
+  # Do not quote the replacement: bash 3.2, the version of macOS, keeps the
+  # quotes in the result.
+  value="${value//%/%25}"
+  value="${value//$'\n'/%0A}"
+  value="${value//$'\r'/%0D}"
   printf '%s' "${value}"
 }
 

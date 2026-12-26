@@ -121,7 +121,7 @@ func NewEVSE(fields EVSEFields) (EVSE, error) {
 		),
 		checkUnique(
 			connectorsField, "id", fields.Connectors, Connector.Id, textRule{
-				typeName: "CiString(36)", section: "Locations, Connector",
+				typeName: identifierType, section: "Locations, Connector",
 				rule: "Two Connectors may have the same id as long as they " +
 					"do not belong to the same EVSE object",
 			},

@@ -7,6 +7,9 @@ import (
 	"strings"
 )
 
+// identifierType is the spec name of the type of most identifiers.
+const identifierType = "CiString(36)"
+
 // textRule names the rule that a text follows: the spec name of its type, the
 // rule and the section that states it.
 type textRule struct {

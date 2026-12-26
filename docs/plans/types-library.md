@@ -132,7 +132,7 @@ The constructor of each class checks these. The spec states every one.
 
 | Class | Rule |
 | --- | --- |
-| `Location` | `publish_allowed_to` only when `publish` is false; `id` unique in `parking_places` |
+| `Location` | `publish_allowed_to` only when `publish` is false; `id` unique in `parking_places`; `uid` unique in `evses` |
 | `EVSE` | At least one item in `connectors`; `id` unique in `connectors` |
 | `Parking` | At least one item in `vehicle_types` |
 | `PublishTokenType` | At least one of `uid`, `visual_number` and `group_id`; `uid` needs `type`; `visual_number` needs `issuer` |

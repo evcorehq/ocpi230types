@@ -4,6 +4,7 @@ import (
 	"errors"
 	"regexp"
 	"strconv"
+	"strings"
 )
 
 // textRule names the rule that a text follows: the spec name of its type, the
@@ -55,6 +56,45 @@ func checkEnums[T ~string](
 	errs := make([]error, len(values))
 	for i, value := range values {
 		errs[i] = checkEnum(itemOf(field, i), value, parse)
+	}
+
+	return errors.Join(errs...)
+}
+
+// checkNotEmpty returns an error for a list field if its length is 0.
+// itemType is the spec name of the type of the items.
+func checkNotEmpty(field, itemType, section string, length int) error {
+	if length != noItems {
+		return nil
+	}
+
+	return inField(field, refused(
+		itemType, "", "the list needs at least one item", section,
+	))
+}
+
+// checkUnique returns an error for each item of the list field whose
+// identifier is also the one of an earlier item. The identifier of an item is
+// in its field key, and identify returns it. The comparison ignores case.
+func checkUnique[T any](
+	field, key string, items []T, identify func(item T) CiString36,
+	rule textRule,
+) error {
+	var errs []error
+
+	seen := make(map[string]bool, len(items))
+
+	for i, item := range items {
+		identifier := identify(item).Value()
+		folded := strings.ToLower(identifier)
+
+		if seen[folded] {
+			errs = append(errs, inField(itemOf(field, i)+"."+key, refused(
+				rule.typeName, identifier, rule.rule, rule.section,
+			)))
+		}
+
+		seen[folded] = true
 	}
 
 	return errors.Join(errs...)

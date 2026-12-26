@@ -298,7 +298,7 @@ func TestExamples_AreAccepted(t *testing.T) {
 		{"credentials_example3", details, roles},
 		{"credentials_example4", details, roles},
 		{"location_example", details, "operator"},
-		{"location_example", "Connector", "evses connectors"},
+		{"location_example", "EVSE", "evses"},
 		{"location_energymix_example_complete", energy, mix},
 		{"location_energymix_example_energy_provider", energy, mix},
 		{"location_energymix_example_simple", energy, mix},

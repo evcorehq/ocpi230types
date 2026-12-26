@@ -8,8 +8,8 @@ import (
 // Compile-time interface verification.
 var _ fmt.Stringer = (*PublishTokenType)(nil)
 
-// tokenTypeField is the spec name of the field with the type of a token.
-const tokenTypeField = "type"
+// typeField is the spec name of the field with the type of an object.
+const typeField = "type"
 
 // PublishTokenTypeFields holds the fields of a [PublishTokenType]. Create each
 // value with its own constructor. A nil pointer leaves an optional field out.
@@ -57,7 +57,7 @@ func NewPublishTokenType(
 	fields PublishTokenTypeFields,
 ) (PublishTokenType, error) {
 	err := errors.Join(
-		checkOptionalEnum(tokenTypeField, fields.Type, ParseTokenType),
+		checkOptionalEnum(typeField, fields.Type, ParseTokenType),
 		checkTokenFields(&fields),
 	)
 	if err != nil {
@@ -88,7 +88,7 @@ func checkTokenFields(fields *PublishTokenTypeFields) error {
 	}
 
 	if fields.Uid != nil && fields.Type == nil {
-		errs = append(errs, inField(tokenTypeField, refused(
+		errs = append(errs, inField(typeField, refused(
 			"TokenType", "", "When uid is set, type SHALL also be set", section,
 		)))
 	}
@@ -128,7 +128,7 @@ func (p PublishTokenType) GroupId() *CiString36 {
 func (p PublishTokenType) String() string {
 	text := newClassText("PublishTokenType")
 	addOptional(text, "uid", p.uid)
-	addOptional(text, tokenTypeField, p.kind)
+	addOptional(text, typeField, p.kind)
 	addOptional(text, "visual_number", p.visualNumber)
 	addOptional(text, "issuer", p.issuer)
 	addOptional(text, "group_id", p.groupId)

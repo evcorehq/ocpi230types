@@ -115,7 +115,7 @@ func (i Image) String() string {
 	text.add("url", i.url)
 	addOptional(text, "thumbnail", i.thumbnail)
 	text.add("category", i.category)
-	text.add("type", i.imageType)
+	text.add(typeField, i.imageType)
 	text.addOptionalInt("width", i.width)
 	text.addOptionalInt("height", i.height)
 

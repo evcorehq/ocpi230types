@@ -1,0 +1,6 @@
+{
+  "profile_type": "GREEN",
+  "departure_time": "2024-05-01T10:00:00Z",
+  "energy_need": 40.5,
+  "discharge_allowed": false
+}

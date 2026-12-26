@@ -16,13 +16,12 @@ import (
 // the change that adds its type.
 const missingTypes = `
 ActiveChargingProfile ActiveChargingProfileResult CDR CancelReservation
-CdrLocation ChargingPreferences ChargingProfile ChargingProfilePeriod
-ChargingProfileResponse ChargingProfileResponseType ChargingProfileResult
-ChargingProfileResultType ChargingRateUnit ClearProfileResult ClientInfo
-CommandResponse CommandResponseType CommandResult CommandResultType
-CommandType ConnectionStatus InvoiceReconciliationRecord ReserveNow Session
-SetChargingProfile SignedData SignedValue StartSession StopSession
-UnlockConnector
+CdrLocation ChargingProfile ChargingProfilePeriod ChargingProfileResponse
+ChargingProfileResponseType ChargingProfileResult ChargingProfileResultType
+ChargingRateUnit ClearProfileResult ClientInfo CommandResponse
+CommandResponseType CommandResult CommandResultType CommandType
+ConnectionStatus InvoiceReconciliationRecord ReserveNow SetChargingProfile
+SignedData SignedValue StartSession StopSession UnlockConnector
 `
 
 // specLength matches the length of a spec type, for example "(36)".

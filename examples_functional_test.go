@@ -290,6 +290,7 @@ func TestExamples_AreAccepted(t *testing.T) {
 		opening = "opening_times"
 
 		location = "Location"
+		session  = "Session"
 		token    = "Token"
 	)
 
@@ -319,8 +320,8 @@ func TestExamples_AreAccepted(t *testing.T) {
 		{"location_hours_opening_hours_with_exceptional_closing", hours, ""},
 		{"location_hours_opening_hours_with_exceptional_opening", hours, ""},
 		{"location_regularhours_example", hours, opening},
-		{"session_example_1_simple_start", price, cost},
-		{"session_example_2_short_finished", price, cost},
+		{"session_example_1_simple_start", session, ""},
+		{"session_example_2_short_finished", session, ""},
 		{"session_patch_example_charging_period", price, cost},
 		{"session_patch_example_total_cost", price, cost},
 		{"token_example_1_app_user", token, ""},
@@ -409,8 +410,8 @@ func TestCompleteObjects_AreAccepted(t *testing.T) {
 	all := allConstructors()
 
 	for _, name := range []string{
-		"AuthorizationInfo", "EnergyContract", "Location",
-		"LocationReferences", "Parking", "Tariff",
+		"AuthorizationInfo", "ChargingPreferences", "EnergyContract",
+		"Location", "LocationReferences", "Parking", "Session", "Tariff",
 		"TariffRestrictions",
 	} {
 		path := filepath.Join("testdata", "complete", name+".json")

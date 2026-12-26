@@ -21,6 +21,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the enums `AuthMethod`, `CdrDimensionType`, `ChargingPreferencesResponse`
   and `SessionStatus`.
 - Add the classes `CdrDimension`, `CdrToken` and `ChargingPeriod`.
+- Add the classes `ChargingPreferences` and `Session`.
 
 ## [v0.2.0] - 2026-12-26
 

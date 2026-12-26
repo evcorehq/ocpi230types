@@ -15,6 +15,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the classes `AuthorizationInfo` and `Token`.
 - Add the enums `DayOfWeek`, `ReservationRestrictionType`,
   `TariffDimensionType`, `TariffType` and `TaxIncluded`.
+- Add the class `TariffRestrictions`.
 
 ## [v0.2.0] - 2026-12-26
 

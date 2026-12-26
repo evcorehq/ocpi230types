@@ -2,6 +2,7 @@ package ocpi230types
 
 import (
 	"errors"
+	"fmt"
 	"regexp"
 	"strconv"
 	"strings"
@@ -29,6 +30,17 @@ func checkShape(
 	return inField(
 		field, refused(rule.typeName, value, rule.rule, rule.section),
 	)
+}
+
+// checkOptionalShape does the same for an optional field.
+func checkOptionalShape[T fmt.Stringer](
+	field string, value *T, shape *regexp.Regexp, rule textRule,
+) error {
+	if value == nil {
+		return nil
+	}
+
+	return checkShape(field, (*value).String(), shape, rule)
 }
 
 // checkEnum returns an error for the field if parse refuses value. A caller can

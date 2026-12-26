@@ -261,6 +261,8 @@ func TestExamples_AreAccepted(t *testing.T) {
 		roles   = "roles business_details"
 		price   = "Price"
 		cost    = "total_cost"
+		energy  = "EnergyMix"
+		mix     = "energy_mix"
 		hours   = "Hours"
 		opening = "opening_times"
 	)
@@ -274,6 +276,9 @@ func TestExamples_AreAccepted(t *testing.T) {
 		{"credentials_example3", details, roles},
 		{"credentials_example4", details, roles},
 		{"location_example", details, "operator"},
+		{"location_energymix_example_complete", energy, mix},
+		{"location_energymix_example_energy_provider", energy, mix},
+		{"location_energymix_example_simple", energy, mix},
 		{"location_example_parking_garage_opening_hours", hours, opening},
 		{"location_hours_247_open_exception_closing", hours, ""},
 		{"location_hours_opening_hours_with_exceptional_closing", hours, ""},

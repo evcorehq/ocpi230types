@@ -43,3 +43,17 @@ func checkOptionalEnum[T ~string](
 
 	return checkEnum(field, *value, parse)
 }
+
+// checkPercentage returns an error for the field if value is not between 0 and
+// 100.
+func checkPercentage(field string, value Number, section string) error {
+	const lowest, highest = 0, 100
+
+	if value.isBetween(lowest, highest) {
+		return nil
+	}
+
+	return inField(field, refused(
+		numberType, value.String(), "the percentage must be 0 to 100", section,
+	))
+}

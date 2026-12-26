@@ -8,38 +8,34 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.3.0] - 2026-12-26
+
+The other modules: Tokens, Tariffs, Sessions, CDRs, Commands, Charging
+Profiles, Hub Client Info and Invoice Reconciliation. The package now has every
+class and enum of the modules.
+
 ### Features
 
-- Add the enums `AllowedType`, `ProfileType` and `WhitelistType`.
-- Add the classes `EnergyContract` and `LocationReferences`.
-- Add the classes `AuthorizationInfo` and `Token`.
-- Add the enums `DayOfWeek`, `ReservationRestrictionType`,
-  `TariffDimensionType`, `TariffType` and `TaxIncluded`.
-- Add the class `TariffRestrictions`.
-- Add the classes `PriceComponent` and `TariffElement`.
-- Add the classes `PriceLimit` and `Tariff`.
-- Add the enums `AuthMethod`, `CdrDimensionType`, `ChargingPreferencesResponse`
-  and `SessionStatus`.
-- Add the classes `CdrDimension`, `CdrToken` and `ChargingPeriod`.
-- Add the classes `ChargingPreferences` and `Session`.
-- Add the types `String5000` and `CiString32`.
-- Add the classes `SignedData` and `SignedValue`.
-- Add the types `String20` and `CiString39`, and the class `CdrLocation`.
-- Add the class `CDR`.
-- Add the enums `CommandResponseType`, `CommandResultType` and `CommandType`.
-- Add the classes `CommandResponse` and `CommandResult`.
-- Add the classes `ReserveNow` and `StartSession`.
-- Add the classes `CancelReservation`, `StopSession` and `UnlockConnector`.
-- Add the enum `ChargingRateUnit` and the classes `ChargingProfile` and
-  `ChargingProfilePeriod`.
-- Add the enums `ChargingProfileResponseType` and `ChargingProfileResultType`.
-- Add the classes `ChargingProfileResponse`, `ChargingProfileResult` and
-  `ClearProfileResult`.
-- Add the classes `ActiveChargingProfile`, `ActiveChargingProfileResult` and
-  `SetChargingProfile`.
-- Add the enum `ConnectionStatus`, and the classes `ClientInfo` and
-  `InvoiceReconciliationRecord`.
-- Add the type `CiString255`.
+- Add the classes `CDR`, `ChargingProfile`, `ClientInfo`,
+  `InvoiceReconciliationRecord`, `Session`, `Tariff` and `Token`.
+- Add the classes of Commands: `CancelReservation`, `CommandResponse`,
+  `CommandResult`, `ReserveNow`, `StartSession`, `StopSession` and
+  `UnlockConnector`.
+- Add the classes `ActiveChargingProfile`, `ActiveChargingProfileResult`,
+  `AuthorizationInfo`, `CdrDimension`, `CdrLocation`, `CdrToken`,
+  `ChargingPeriod`, `ChargingPreferences`, `ChargingProfilePeriod`,
+  `ChargingProfileResponse`, `ChargingProfileResult`, `ClearProfileResult`,
+  `EnergyContract`, `LocationReferences`, `PriceComponent`, `PriceLimit`,
+  `SetChargingProfile`, `SignedData`, `SignedValue`, `TariffElement` and
+  `TariffRestrictions`.
+- Add the enums `AllowedType`, `AuthMethod`, `CdrDimensionType`,
+  `ChargingPreferencesResponse`, `ChargingProfileResponseType`,
+  `ChargingProfileResultType`, `ChargingRateUnit`, `CommandResponseType`,
+  `CommandResultType`, `CommandType`, `ConnectionStatus`, `DayOfWeek`,
+  `ProfileType`, `ReservationRestrictionType`, `SessionStatus`,
+  `TariffDimensionType`, `TariffType`, `TaxIncluded` and `WhitelistType`.
+- Add the types `CiString32`, `CiString39`, `CiString255`, `String20` and
+  `String5000`.
 
 ## [v0.2.0] - 2026-12-26
 
@@ -92,6 +88,7 @@ object needs.
 - Add unchanged copies of the spec chapters and examples in `testdata/spec`,
   and a test that reads every class and enum from them.
 
-[Unreleased]: https://github.com/evcorehq/ocpi230types/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpi230types/compare/v0.3.0...HEAD
+[v0.3.0]: https://github.com/evcorehq/ocpi230types/releases/tag/v0.3.0
 [v0.2.0]: https://github.com/evcorehq/ocpi230types/releases/tag/v0.2.0
 [v0.1.0]: https://github.com/evcorehq/ocpi230types/releases/tag/v0.1.0

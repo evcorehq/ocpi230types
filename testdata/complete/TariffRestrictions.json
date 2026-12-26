@@ -1,0 +1,16 @@
+{
+  "start_time": "13:30",
+  "end_time": "00:00",
+  "start_date": "2015-12-24",
+  "end_date": "2015-12-27",
+  "min_kwh": 20,
+  "max_kwh": 50,
+  "min_current": 5,
+  "max_current": 20.5,
+  "min_power": 5,
+  "max_power": 20,
+  "min_duration": 60,
+  "max_duration": 1800,
+  "day_of_week": ["MONDAY", "SUNDAY"],
+  "reservation": "RESERVATION"
+}

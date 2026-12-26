@@ -125,6 +125,7 @@ func classConstructors() []any {
 		ocpi230types.NewPublishTokenType,
 		ocpi230types.NewRegularHours,
 		ocpi230types.NewStatusSchedule,
+		ocpi230types.NewTariffRestrictions,
 		ocpi230types.NewTaxAmount,
 		ocpi230types.NewToken,
 	}

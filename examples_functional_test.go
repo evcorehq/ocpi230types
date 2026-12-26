@@ -298,6 +298,7 @@ func TestExamples_AreAccepted(t *testing.T) {
 
 	for _, example := range []struct{ file, class, path string }{
 		{cdr, price, cost},
+		{cdr, "CdrLocation", "cdr_location"},
 		{cdr, "CdrToken", "cdr_token"},
 		{cdr, "ChargingPeriod", "charging_periods"},
 		{"credentials_example", details, roles},
@@ -403,21 +404,24 @@ func TestExamples_BadOnesAreRefused(t *testing.T) {
 }
 
 // Every constructor accepts an object with every field of its class, and each
-// accessor returns its field. The spec has no such example for these classes.
+// accessor returns its field. The name of the file is the name of the class.
+// The spec has no such example for these classes.
 func TestCompleteObjects_AreAccepted(t *testing.T) {
 	t.Parallel()
 
 	all := allConstructors()
 
-	for _, name := range []string{
-		"AuthorizationInfo", "ChargingPreferences", "EnergyContract",
-		"Location", "LocationReferences", "Parking", "Session",
-		"SignedData", "Tariff",
-		"TariffRestrictions",
-	} {
-		path := filepath.Join("testdata", "complete", name+".json")
+	files, err := filepath.Glob(
+		filepath.Join("testdata", "complete", "*.json"),
+	)
+	if err != nil || len(files) == noLength {
+		t.Fatalf("got %d files: %v", len(files), err)
+	}
 
-		text, err := os.ReadFile(path) //nolint:gosec // A file of testdata.
+	for _, file := range files {
+		name := strings.TrimSuffix(filepath.Base(file), ".json")
+
+		text, err := os.ReadFile(file) //nolint:gosec // A file of testdata.
 		if err != nil {
 			t.Fatal(err)
 		}

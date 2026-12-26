@@ -237,7 +237,7 @@ split by class.
 - [x] **14. Sessions**, with the classes it shares with CDRs: `CdrToken`,
   `ChargingPeriod`, `CdrDimension` and `AuthMethod`.
 - [x] **15. CDRs.** Run the CDR example.
-- [ ] **16. Commands.**
+- [x] **16. Commands.**
 - [ ] **17. Charging Profiles, Hub Client Info and Invoice Reconciliation.**
 - [ ] **18. Exit gate.** Remove the list of missing classes from the
   conformance test. The constructors accept every example, apart from the

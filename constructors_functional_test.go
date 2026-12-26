@@ -118,6 +118,7 @@ func classConstructors() []any {
 		ocpi230types.NewAuthorizationInfo,
 		ocpi230types.NewBusinessDetails,
 		ocpi230types.NewCDR,
+		ocpi230types.NewCancelReservation,
 		ocpi230types.NewCdrDimension,
 		ocpi230types.NewCdrLocation,
 		ocpi230types.NewCdrToken,
@@ -151,11 +152,13 @@ func classConstructors() []any {
 		ocpi230types.NewSignedValue,
 		ocpi230types.NewStartSession,
 		ocpi230types.NewStatusSchedule,
+		ocpi230types.NewStopSession,
 		ocpi230types.NewTariff,
 		ocpi230types.NewTariffElement,
 		ocpi230types.NewTariffRestrictions,
 		ocpi230types.NewTaxAmount,
 		ocpi230types.NewToken,
+		ocpi230types.NewUnlockConnector,
 	}
 }
 

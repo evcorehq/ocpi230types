@@ -15,11 +15,11 @@ import (
 // does not have yet. The list only gets shorter: remove a name together with
 // the change that adds its type.
 const missingTypes = `
-ActiveChargingProfile ActiveChargingProfileResult CancelReservation
-ChargingProfile ChargingProfilePeriod ChargingProfileResponse
-ChargingProfileResponseType ChargingProfileResult ChargingProfileResultType
-ChargingRateUnit ClearProfileResult ClientInfo ConnectionStatus
-InvoiceReconciliationRecord SetChargingProfile StopSession UnlockConnector
+ActiveChargingProfile ActiveChargingProfileResult ChargingProfile
+ChargingProfilePeriod ChargingProfileResponse ChargingProfileResponseType
+ChargingProfileResult ChargingProfileResultType ChargingRateUnit
+ClearProfileResult ClientInfo ConnectionStatus InvoiceReconciliationRecord
+SetChargingProfile
 `
 
 // specLength matches the length of a spec type, for example "(36)".

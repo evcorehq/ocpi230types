@@ -8,6 +8,10 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Documentation
+
+- The package page shows how to build an object and how to read an error.
+
 ### Build System
 
 - Dependabot looks for new versions on the first day of every other month, at

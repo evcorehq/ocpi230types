@@ -10,8 +10,8 @@ import (
 )
 
 // Example builds an object from its values. Each constructor checks the rules
-// of the spec, so a value that exists is valid. A refused value gives an error
-// that names the rule, and never the value.
+// of the spec, so a value that comes without an error is valid. The error of a
+// refused value names the rule, and never the value.
 func Example() {
 	latitude, latitudeErr := ocpi230types.NewString10("50.770774")
 	longitude, longitudeErr := ocpi230types.NewString11("-126.104965")

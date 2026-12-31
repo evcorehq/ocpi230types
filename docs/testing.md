@@ -86,12 +86,15 @@ other party's row must exist.
 | `*_e2e_test.go` | `//go:build e2e` | End-to-end |
 | `testmain_test.go` | no tag | Shared |
 
-`go test -tags=<level> ./...` runs one level. Plain `go test ./...` runs
-unit, functional and integration. End-to-end tests live in packages of their
-own and run only with `make test-e2e`.
+`go test -tags=<level> ./...` runs one level, for `unit`, `functional` and
+`integration`. Plain `go test ./...` runs these three. End-to-end tests live in
+packages of their own. Run them with `make test-e2e`: `go test -tags=e2e ./...`
+also runs the other levels.
 
 One file holds tests of one level. A helper needed at two levels is declared
-in each file. Runnable examples (`example_*_test.go`) are unit tests.
+in each file. A runnable example has the lowest level that allows what it
+uses. So `example_*_test.go` is a unit test, `example_*_functional_test.go` a
+functional test, and `example_*_integration_test.go` an integration test.
 
 The `testlevels` linter (from `evcorehq/testkit`, run in CI lint) fails a
 file that:
